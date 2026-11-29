@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Adaptive icon foreground: the toy drum centered in the 66dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.7"
+        android:scaleY="0.7"
+        android:translateX="26"
+        android:translateY="23.2">
+        <group
+            android:translateX="-36"
+            android:translateY="-42">
+            <path
+                android:fillColor="@color/drum_body"
+                android:pathData="M43,83 v30 c0,15 66,15 66,0 V83 z"
+                android:strokeColor="@color/charcoal"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"
+                android:strokeWidth="3" />
+            <path
+                android:pathData="M46,90 l8,25 l10,-22 l11,26 l11,-26 l11,22 l9,-25"
+                android:strokeColor="@color/drum_skin"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"
+                android:strokeWidth="3" />
+            <path
+                android:fillColor="@color/drum_rim"
+                android:pathData="M43,111 c4,12 62,12 66,0 v6 c-4,12 -62,12 -66,0 z"
+                android:strokeColor="@color/charcoal"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"
+                android:strokeWidth="3" />
+            <path
+                android:fillColor="@color/drum_skin"
+                android:pathData="M43,83 a33,10 0 1,0 66,0 a33,10 0 1,0 -66,0 z"
+                android:strokeColor="@color/charcoal"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"
+                android:strokeWidth="3" />
+            <path
+                android:pathData="M47,47 L71,73 M106,53 L83,75"
+                android:strokeColor="@color/charcoal"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"
+                android:strokeWidth="4" />
+            <path
+                android:fillColor="@color/drum_rim"
+                android:pathData="M67,73 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 z M79,75 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 z"
+                android:strokeColor="@color/charcoal"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"
+                android:strokeWidth="3" />
+        </group>
+    </group>
+</vector>
