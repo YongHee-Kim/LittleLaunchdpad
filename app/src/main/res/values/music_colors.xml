@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Music player palette, from docs/00_mucisplayer/basic-player.svg. -->
-    <color name="music_cream">#FFF7E7</color>
     <color name="music_ink">#293542</color>
     <color name="music_chip">#F1E5CE</color>
     <color name="music_chip_pressed">#DCCBAA</color>
