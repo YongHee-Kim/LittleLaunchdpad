@@ -1,0 +1,173 @@
+[
+  {
+    "file": "images/cat.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Siam_lilacpoint.jpg",
+    "creator": "Karin Langner-Bahmann",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Siam_lilacpoint.jpg",
+    "changes": "Downscaled to at most 1024 pixels on the longer side and re-encoded as JPEG without metadata."
+  },
+  {
+    "file": "images/wolf.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Eurasian_wolf_2.jpg",
+    "creator": "Mas3cf (derived from Eurasian wolf.JPG)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Eurasian_wolf_2.jpg",
+    "changes": "Downscaled to at most 1024 pixels on the longer side and re-encoded as JPEG without metadata."
+  },
+  {
+    "file": "images/rooster.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bantam_Rooster.jpg",
+    "creator": "Eric Guinther (uploaded by Marshman)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Bantam_Rooster.jpg",
+    "changes": "Downscaled to at most 1024 pixels on the longer side and re-encoded as JPEG without metadata."
+  },
+  {
+    "file": "images/llama.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Llamas,_Vernagt-Stausee,_Italy.jpg",
+    "creator": "Andrija12345678",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Llamas%2C_Vernagt-Stausee%2C_Italy.jpg",
+    "changes": "Downscaled to at most 1024 pixels on the longer side and re-encoded as JPEG without metadata."
+  },
+  {
+    "file": "images/horse.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Delleboersterheide,_natuurgebied_van_het_It_Fryske_Gea._(d.j.b)_20.jpg",
+    "creator": "Dominicus Johannes Bergsma",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Delleboersterheide%2C_natuurgebied_van_het_It_Fryske_Gea._%28d.j.b%29_20.jpg",
+    "changes": "Downscaled to at most 1024 pixels on the longer side and re-encoded as JPEG without metadata."
+  },
+  {
+    "file": "images/pigeon.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Columba_livia_(Rock_Dove,_wild),_Duncansby_Head,_Caithness,_Scotland_1.jpg",
+    "creator": "william_stephens (via iNaturalist)",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Columba_livia_%28Rock_Dove%2C_wild%29%2C_Duncansby_Head%2C_Caithness%2C_Scotland_1.jpg",
+    "changes": "Downscaled to at most 1024 pixels on the longer side and re-encoded as JPEG without metadata."
+  },
+  {
+    "file": "images/cow.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cow_(Fleckvieh_breed)_Oeschinensee_Slaunger_2009-07-07.jpg",
+    "creator": "Kim Hansen",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Cow_%28Fleckvieh_breed%29_Oeschinensee_Slaunger_2009-07-07.jpg",
+    "changes": "Downscaled to at most 1024 pixels on the longer side and re-encoded as JPEG without metadata."
+  },
+  {
+    "file": "images/duck.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_male_female_quadrat.jpg",
+    "creator": "Richard Bartz",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Anas_platyrhynchos_male_female_quadrat.jpg",
+    "changes": "Downscaled to at most 1024 pixels on the longer side and re-encoded as JPEG without metadata."
+  },
+  {
+    "file": "images/mouse.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%9C%D1%8B%D1%88%D1%8C_3.jpg",
+    "creator": "George Shuklin",
+    "license": "CC BY-SA 1.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/1.0",
+    "original": "https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D1%8B%D1%88%D1%8C_3.jpg",
+    "changes": "Downscaled to at most 1024 pixels on the longer side and re-encoded as JPEG without metadata."
+  },
+  {
+    "file": "images/sparrow.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tree_Sparrow_August_2007_Osaka_Japan.jpg",
+    "creator": "Laitche",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Tree_Sparrow_August_2007_Osaka_Japan.jpg",
+    "changes": "Downscaled to at most 1024 pixels on the longer side and re-encoded as JPEG without metadata."
+  },
+  {
+    "file": "images/elephant.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Elephas_maximus_(Bandipur).jpg",
+    "creator": "Yathin S Krishnappa",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Elephas_maximus_%28Bandipur%29.jpg",
+    "changes": "Downscaled to at most 1024 pixels on the longer side and re-encoded as JPEG without metadata."
+  },
+  {
+    "file": "images/ostrich.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Struthio_camelus_-_Etosha_2014_(3).jpg",
+    "creator": "Yathin S Krishnappa",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Struthio_camelus_-_Etosha_2014_%283%29.jpg",
+    "changes": "Downscaled to at most 1024 pixels on the longer side and re-encoded as JPEG without metadata."
+  },
+  {
+    "file": "images/fly.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Common_house_fly,_Musca_domestica.jpg",
+    "creator": "U.S. Department of Agriculture (USDAgov)",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Common_house_fly%2C_Musca_domestica.jpg",
+    "changes": "Downscaled to at most 1024 pixels on the longer side and re-encoded as JPEG without metadata."
+  },
+  {
+    "file": "images/tiger.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bengal_tiger_(Panthera_tigris_tigris)_female_3_crop.jpg",
+    "creator": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Bengal_tiger_%28Panthera_tigris_tigris%29_female_3_crop.jpg",
+    "changes": "Downscaled to at most 1024 pixels on the longer side and re-encoded as JPEG without metadata."
+  },
+  {
+    "file": "images/magpie.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Korean_magpie_in_Daejeon_(side_profile).jpg",
+    "creator": "Yoo Chung",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Korean_magpie_in_Daejeon_%28side_profile%29.jpg",
+    "changes": "Downscaled to at most 1024 pixels on the longer side and re-encoded as JPEG without metadata."
+  },
+  {
+    "file": "images/woodpecker.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Great_spotted_woodpecker_(Dendrocopos_major)_male_Drenthe.jpg",
+    "creator": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Great_spotted_woodpecker_%28Dendrocopos_major%29_male_Drenthe.jpg",
+    "changes": "Downscaled to at most 1024 pixels on the longer side and re-encoded as JPEG without metadata."
+  },
+  {
+    "file": "images/cuckoo.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cuckoo_(51169010335).jpg",
+    "creator": "Andy Morffew",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Cuckoo_%2851169010335%29.jpg",
+    "changes": "Downscaled to at most 1024 pixels on the longer side and re-encoded as JPEG without metadata."
+  },
+  {
+    "file": "images/nightjar.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Grey_Nightjar.jpg",
+    "creator": "Koshy Koshy",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Grey_Nightjar.jpg",
+    "changes": "Downscaled to at most 1024 pixels on the longer side and re-encoded as JPEG without metadata."
+  },
+  {
+    "file": "images/starling.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Spodiopsar_cineraceus_Higashi-hagoromo_station.jpg",
+    "creator": "切干大根",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Spodiopsar_cineraceus_Higashi-hagoromo_station.jpg",
+    "changes": "Downscaled to at most 1024 pixels on the longer side and re-encoded as JPEG without metadata."
+  }
+]

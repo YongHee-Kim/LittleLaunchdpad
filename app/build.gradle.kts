@@ -37,6 +37,7 @@ dependencies {
     implementation(libs.libvlc.all)
     implementation(libs.material)
     testImplementation(libs.junit)
+    testImplementation(libs.org.json)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
 }

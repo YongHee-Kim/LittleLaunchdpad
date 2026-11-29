@@ -49,7 +49,7 @@ object MusicPlaybackController {
         val currentTrack: MusicTrack? get() = if (status == Status.READY) tracks.getOrNull(index) else null
         val canPlay: Boolean get() = currentTrack != null
         val hasPrevious: Boolean get() = canPlay && index > 0
-        val hasNext: Boolean get() = canPlay && index < tracks.lastIndex
+        val hasNext: Boolean get() = canPlay
     }
 
     interface Listener {
@@ -61,12 +61,13 @@ object MusicPlaybackController {
 
     private val mainHandler = Handler(Looper.getMainLooper())
 
-    /** One background thread for folder listing and tag reading, in order. */
+    /** One background thread for folder listing. */
     private val worker: ExecutorService = Executors.newSingleThreadExecutor { runnable ->
         Thread(runnable, "music-worker").apply { isDaemon = true }
     }
 
     private lateinit var appContext: Context
+    private lateinit var folderStore: MusicFolderStore
     private val listeners = ArrayList<Listener>()
 
     var state = State()
@@ -82,11 +83,11 @@ object MusicPlaybackController {
     private var player: MediaPlayer? = null
     private var openFile: ParcelFileDescriptor? = null
 
-    private val infoCache = HashMap<String, MusicTrackInfo>()
-    private val infoLoading = HashSet<String>()
-
     fun init(context: Context) {
-        if (!::appContext.isInitialized) appContext = context.applicationContext
+        if (!::appContext.isInitialized) {
+            appContext = context.applicationContext
+            folderStore = MusicFolderStore(appContext)
+        }
     }
 
     fun attach(listener: Listener) {
@@ -104,11 +105,9 @@ object MusicPlaybackController {
         state.folder == treeUri && (state.status == Status.SCANNING ||
             state.status == Status.READY || state.status == Status.EMPTY)
 
-    /** Stops playback and rescans [treeUri]. Selects the first song and waits for Play. */
+    /** Rescans [treeUri] and starts the last song played there if it is still available. */
     fun open(treeUri: Uri) {
         stopPlayer()
-        infoCache.clear()
-        infoLoading.clear()
         val scan = ++generation
         setState(State(status = Status.SCANNING, folder = treeUri))
         val resolver = appContext.contentResolver
@@ -120,13 +119,22 @@ object MusicPlaybackController {
             }
             mainHandler.post {
                 if (scan != generation) return@post
+                if (tracks.isNullOrEmpty()) {
+                    val status = if (tracks == null) Status.ACCESS_LOST else Status.EMPTY
+                    setState(State(status = status, folder = treeUri))
+                    return@post
+                }
+                val lastPlayed = folderStore.lastPlayedDocumentId(treeUri)
+                val resumeIndex = tracks.indexOfFirst { it.documentId == lastPlayed }
                 setState(
-                    when {
-                        tracks == null -> State(status = Status.ACCESS_LOST, folder = treeUri)
-                        tracks.isEmpty() -> State(status = Status.EMPTY, folder = treeUri)
-                        else -> State(status = Status.READY, folder = treeUri, tracks = tracks)
-                    },
+                    State(
+                        status = Status.READY,
+                        folder = treeUri,
+                        tracks = tracks,
+                        index = resumeIndex.coerceAtLeast(0),
+                    ),
                 )
+                if (resumeIndex >= 0) play()
             }
         }
     }
@@ -152,36 +160,14 @@ object MusicPlaybackController {
         if (state.hasPrevious) select(state.index - 1)
     }
 
-    /** Selects the next song from its beginning, keeping the playing or stopped state. */
+    /** Selects the next song, wrapping to the first while keeping the playing or stopped state. */
     fun next() {
-        if (state.hasNext) select(state.index + 1)
+        if (state.hasNext) select((state.index + 1) % state.tracks.size)
     }
 
     /** Position in the current song, in milliseconds. */
     val positionMs: Long
         get() = if (state.isPlaying) player?.time?.coerceAtLeast(0L) ?: 0L else 0L
-
-    /**
-     * Cached tags for [track], or null while they are read; listeners are notified when
-     * they arrive.
-     */
-    fun trackInfo(track: MusicTrack): MusicTrackInfo? {
-        val key = track.uri.toString()
-        infoCache[key]?.let { return it }
-        if (infoLoading.add(key)) {
-            val requested = generation
-            worker.execute {
-                val info = MusicMetadataReader.read(appContext, track.uri)
-                mainHandler.post {
-                    if (requested != generation) return@post
-                    infoLoading -= key
-                    infoCache[key] = info
-                    setState(state)
-                }
-            }
-        }
-        return null
-    }
 
     private fun select(index: Int) {
         if (state.isPlaying) startFrom(index) else setState(state.copy(index = index))
@@ -253,6 +239,13 @@ object MusicPlaybackController {
         if (state.index < state.tracks.lastIndex) startFrom(state.index + 1) else stopAtQueueEnd()
     }
 
+    private fun onTrackPlaying(token: Int) {
+        if (token != playToken || !state.isPlaying) return
+        val folder = state.folder ?: return
+        val track = state.currentTrack ?: return
+        folderStore.rememberLastPlayed(folder, track.documentId)
+    }
+
     private fun onTrackError(token: Int) {
         if (token != playToken || !state.isPlaying) return
         startFrom(state.index + 1)
@@ -266,8 +259,6 @@ object MusicPlaybackController {
         player = null
         libVlc?.release()
         libVlc = null
-        infoCache.clear()
-        infoLoading.clear()
         state = State()
     }
 
@@ -287,10 +278,11 @@ object MusicPlaybackController {
         }
     }
 
-    /** Forwards one song's end and error events to the main thread, tagged with its token. */
+    /** Forwards one song's playback events to the main thread, tagged with its token. */
     private class TrackEvents(private val token: Int) : MediaPlayer.EventListener {
         override fun onEvent(event: MediaPlayer.Event?) {
             when (event?.type) {
+                MediaPlayer.Event.Playing -> mainHandler.post { onTrackPlaying(token) }
                 MediaPlayer.Event.EndReached -> mainHandler.post { onTrackEnded(token) }
                 MediaPlayer.Event.EncounteredError -> mainHandler.post { onTrackError(token) }
             }

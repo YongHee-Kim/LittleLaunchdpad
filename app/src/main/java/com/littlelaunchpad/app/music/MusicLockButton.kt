@@ -18,13 +18,11 @@ import com.littlelaunchpad.app.R
 import kotlin.math.roundToInt
 
 /**
- * The padlock in the top-right corner. Holding it continuously for [HOLD_MILLIS] toggles the
- * lock once; progress is drawn around the icon. Releasing early, sliding off, or a system
- * cancel abandons the hold. A new hold needs a fresh touch, so keeping the finger down after
- * a toggle does nothing more.
+ * The top-right control draws a padlock and hold progress until it locks. The same area
+ * accepts a longer hold to unlock while the control is hidden. Releasing early, sliding
+ * off, or a system cancel abandons the hold. Each hold needs a fresh touch.
  *
- * Timing uses the uptime clock rather than an animator, so it stays five seconds even when
- * system animations are turned off.
+ * Timing uses the uptime clock so the hold duration is independent of system animations.
  */
 class MusicLockButton @JvmOverloads constructor(
     context: Context,
@@ -42,10 +40,10 @@ class MusicLockButton @JvmOverloads constructor(
     private var pointerId = MotionEvent.INVALID_POINTER_ID
 
     private val openIcon: Drawable? = AppCompatResources.getDrawable(context, R.drawable.music_ic_lock_open)
-    private val closedIcon: Drawable? = AppCompatResources.getDrawable(context, R.drawable.music_ic_lock_closed)
     private val lockLabel = context.getString(R.string.music_lock)
     private val unlockLabel = context.getString(R.string.music_unlock)
-    private val hint = context.getString(R.string.music_lock_hint)
+    private val lockHint = context.getString(R.string.music_lock_hint)
+    private val unlockHint = context.getString(R.string.music_unlock_hint)
 
     private val backgroundPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -83,6 +81,7 @@ class MusicLockButton @JvmOverloads constructor(
 
     fun setLocked(locked: Boolean) {
         if (isLocked == locked) return
+        cancelHold()
         isLocked = locked
         updateDescription()
         invalidate()
@@ -133,8 +132,8 @@ class MusicLockButton @JvmOverloads constructor(
         holdStartedAt = SystemClock.uptimeMillis()
         isPressed = true
         removeCallbacks(finishHold)
-        postDelayed(finishHold, HOLD_MILLIS)
-        postOnAnimation(animateHold)
+        postDelayed(finishHold, if (isLocked) UNLOCK_HOLD_MILLIS else LOCK_HOLD_MILLIS)
+        if (!isLocked) postOnAnimation(animateHold)
         invalidate()
     }
 
@@ -159,18 +158,19 @@ class MusicLockButton @JvmOverloads constructor(
         contentDescription = context.getString(
             R.string.music_lock_description,
             if (isLocked) unlockLabel else lockLabel,
-            hint,
+            if (isLocked) unlockHint else lockHint,
         )
     }
 
     override fun onDraw(canvas: Canvas) {
+        if (isLocked) return
         val s = width / REF_WIDTH
 
         rect.set(0f, 0f, width.toFloat(), height.toFloat())
         backgroundPaint.color = if (isPressed) pressedColor else color
         canvas.drawRoundRect(rect, CORNER * s, CORNER * s, backgroundPaint)
 
-        (if (isLocked) closedIcon else openIcon)?.let {
+        openIcon?.let {
             it.setBounds(
                 (ICON_LEFT * s).roundToInt(),
                 (ICON_TOP * s).roundToInt(),
@@ -181,7 +181,7 @@ class MusicLockButton @JvmOverloads constructor(
         }
 
         if (holding) {
-            val progress = ((SystemClock.uptimeMillis() - holdStartedAt) / HOLD_MILLIS.toFloat())
+            val progress = ((SystemClock.uptimeMillis() - holdStartedAt) / LOCK_HOLD_MILLIS.toFloat())
                 .coerceIn(0f, 1f)
             val cx = (ICON_LEFT + ICON_WIDTH / 2) * s
             val cy = (ICON_TOP + ICON_HEIGHT / 2) * s
@@ -195,8 +195,8 @@ class MusicLockButton @JvmOverloads constructor(
 
         val textCenter = (TEXT_LEFT + REF_WIDTH - TEXT_RIGHT_MARGIN) / 2 * s
         val textWidth = (REF_WIDTH - TEXT_RIGHT_MARGIN - TEXT_LEFT) * s
-        drawFitted(canvas, if (isLocked) unlockLabel else lockLabel, LABEL_SIZE * s, textCenter, LABEL_BASELINE * s, textWidth)
-        drawFitted(canvas, hint, HINT_SIZE * s, textCenter, HINT_BASELINE * s, textWidth)
+        drawFitted(canvas, lockLabel, LABEL_SIZE * s, textCenter, LABEL_BASELINE * s, textWidth)
+        drawFitted(canvas, lockHint, HINT_SIZE * s, textCenter, HINT_BASELINE * s, textWidth)
     }
 
     private fun drawFitted(canvas: Canvas, text: String, size: Float, x: Float, y: Float, maxWidth: Float) {
@@ -209,7 +209,8 @@ class MusicLockButton @JvmOverloads constructor(
     override fun getAccessibilityClassName(): CharSequence = Button::class.java.name
 
     companion object {
-        const val HOLD_MILLIS = 5_000L
+        private const val LOCK_HOLD_MILLIS = 3_000L
+        private const val UNLOCK_HOLD_MILLIS = 5_000L
 
         /** Reference design box; see [MusicPlayerLayout]. */
         const val REF_WIDTH = 144f

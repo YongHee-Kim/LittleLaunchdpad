@@ -23,6 +23,12 @@
         <activity
             android:name=".music.MusicActivity"
             android:exported="false" />
+
+        <!-- Keyboard Playground (docs/02_KeyboardPlayGround). -->
+        <activity
+            android:name=".keyboard.KeyboardPlaygroundActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation"
+            android:exported="false" />
     </application>
 
 </manifest>

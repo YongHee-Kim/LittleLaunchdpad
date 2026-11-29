@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Keyboard Playground palette, from docs/02_KeyboardPlayGround/screen.html. -->
+    <color name="keyboard_key_chip">#CDE8EF</color>
+    <!-- Toy keyboard illustration on the home tile. -->
+    <color name="keyboard_body">#FFF1CC</color>
+    <color name="keyboard_key">#FFFFFF</color>
+    <color name="keyboard_space">#FFAC64</color>
+</resources>

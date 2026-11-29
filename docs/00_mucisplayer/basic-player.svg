@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" width="400" height="560" xml:lang="ko" role="img" aria-labelledby="title desc">
   <title id="title">음악 재생 화면</title>
-  <desc id="desc">반달, 윤극영. 이전 곡, 재생, 다음 곡 버튼과 오른쪽 위에 5초간 눌러 잠그는 버튼이 있는 화면.</desc>
+  <desc id="desc">반달, 윤극영. 이전 곡, 재생, 다음 곡 버튼과 오른쪽 위에 3초간 눌러 잠그는 버튼이 있는 화면.</desc>
   <rect width="400" height="560" rx="28" fill="#fff7e7"/>
   <g fill="#293542" font-family="'Malgun Gothic','Noto Sans KR',sans-serif" text-anchor="middle" font-weight="bold">
     <rect x="20" y="20" width="85" height="48" rx="16" fill="#f1e5ce"/>
@@ -10,7 +10,7 @@
     <path d="M265 42v-6a7 7 0 0 1 14 0" fill="none" stroke="#293542" stroke-width="4"/>
     <rect x="260" y="42" width="21" height="17" rx="4"/>
     <text x="326" y="44" font-size="20">잠금</text>
-    <text x="326" y="66" font-size="15">5초간 누르기</text>
+    <text x="326" y="66" font-size="15">3초간 누르기</text>
     <circle cx="200" cy="180" r="80" fill="#ffda77"/>
     <path d="M149 182q50 38 99-9l-8 47q-44 35-83 0z" fill="#de763d"/>
     <path d="M196 177v-54l41 34z" fill="#467790"/>

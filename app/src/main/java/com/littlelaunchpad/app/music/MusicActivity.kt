@@ -174,20 +174,12 @@ class MusicActivity : ComponentActivity(), MusicPlaybackController.Listener {
 
     private fun render(state: State) {
         val track = state.currentTrack
-        var title = ""
-        var artist = ""
-        if (state.status == Status.EMPTY) {
-            title = getString(R.string.music_empty)
-        } else if (track != null) {
-            val info = controller.trackInfo(track)
-            if (info != null) {
-                title = info.title ?: track.fallbackTitle
-                artist = info.artist ?: getString(R.string.music_unknown_artist)
-            }
-            // Read the neighbours' tags ahead so skipping shows text at once.
-            state.tracks.getOrNull(state.index + 1)?.let(controller::trackInfo)
-            state.tracks.getOrNull(state.index - 1)?.let(controller::trackInfo)
+        val title = if (state.status == Status.EMPTY) {
+            getString(R.string.music_empty)
+        } else {
+            track?.title.orEmpty()
         }
+        val artist = track?.let { it.artist ?: getString(R.string.music_unknown_artist) }.orEmpty()
         showText(titleView, title)
         showText(artistView, artist)
 

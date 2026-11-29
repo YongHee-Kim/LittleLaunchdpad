@@ -1,0 +1,154 @@
+{
+  "r": {
+    "keyLabel": "ㄱ",
+    "name": "고양이",
+    "image": "images/cat.jpg",
+    "sound": [
+      "sounds/cat.mp3"
+    ]
+  },
+  "s": {
+    "keyLabel": "ㄴ",
+    "name": "늑대",
+    "image": "images/wolf.jpg",
+    "sound": [
+      "sounds/wolf.mp3"
+    ]
+  },
+  "e": {
+    "keyLabel": "ㄷ",
+    "name": "닭",
+    "image": "images/rooster.jpg",
+    "sound": [
+      "sounds/rooster.mp3"
+    ]
+  },
+  "f": {
+    "keyLabel": "ㄹ",
+    "name": "라마",
+    "image": "images/llama.jpg",
+    "sound": [
+      "sounds/llama.mp3"
+    ]
+  },
+  "a": {
+    "keyLabel": "ㅁ",
+    "name": "말",
+    "image": "images/horse.jpg",
+    "sound": [
+      "sounds/horse.mp3"
+    ]
+  },
+  "q": {
+    "keyLabel": "ㅂ",
+    "name": "비둘기",
+    "image": "images/pigeon.jpg",
+    "sound": [
+      "sounds/pigeon.mp3"
+    ]
+  },
+  "t": {
+    "keyLabel": "ㅅ",
+    "name": "소",
+    "image": "images/cow.jpg",
+    "sound": [
+      "sounds/cow.mp3"
+    ]
+  },
+  "d": {
+    "keyLabel": "ㅇ",
+    "name": "오리",
+    "image": "images/duck.jpg",
+    "sound": [
+      "sounds/duck.mp3"
+    ]
+  },
+  "w": {
+    "keyLabel": "ㅈ",
+    "name": "쥐",
+    "image": "images/mouse.jpg",
+    "sound": [
+      "sounds/mouse.mp3"
+    ]
+  },
+  "c": {
+    "keyLabel": "ㅊ",
+    "name": "참새",
+    "image": "images/sparrow.jpg",
+    "sound": [
+      "sounds/sparrow.mp3"
+    ]
+  },
+  "z": {
+    "keyLabel": "ㅋ",
+    "name": "코끼리",
+    "image": "images/elephant.jpg",
+    "sound": [
+      "sounds/elephant.mp3"
+    ]
+  },
+  "x": {
+    "keyLabel": "ㅌ",
+    "name": "타조",
+    "image": "images/ostrich.jpg",
+    "sound": [
+      "sounds/ostrich.mp3"
+    ]
+  },
+  "v": {
+    "keyLabel": "ㅍ",
+    "name": "파리",
+    "image": "images/fly.jpg",
+    "sound": [
+      "sounds/fly.mp3"
+    ]
+  },
+  "g": {
+    "keyLabel": "ㅎ",
+    "name": "호랑이",
+    "image": "images/tiger.jpg",
+    "sound": [
+      "sounds/tiger.mp3"
+    ]
+  },
+  "R": {
+    "keyLabel": "ㄲ",
+    "name": "까치",
+    "image": "images/magpie.jpg",
+    "sound": [
+      "sounds/magpie.mp3"
+    ]
+  },
+  "E": {
+    "keyLabel": "ㄸ",
+    "name": "딱따구리",
+    "image": "images/woodpecker.jpg",
+    "sound": [
+      "sounds/woodpecker.mp3"
+    ]
+  },
+  "Q": {
+    "keyLabel": "ㅃ",
+    "name": "뻐꾸기",
+    "image": "images/cuckoo.jpg",
+    "sound": [
+      "sounds/cuckoo.mp3"
+    ]
+  },
+  "T": {
+    "keyLabel": "ㅆ",
+    "name": "쏙독새",
+    "image": "images/nightjar.jpg",
+    "sound": [
+      "sounds/nightjar.mp3"
+    ]
+  },
+  "W": {
+    "keyLabel": "ㅉ",
+    "name": "찌르레기",
+    "image": "images/starling.jpg",
+    "sound": [
+      "sounds/starling.mp3"
+    ]
+  }
+}

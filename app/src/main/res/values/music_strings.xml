@@ -8,7 +8,8 @@
     <string name="music_next">다음</string>
     <string name="music_lock">잠금</string>
     <string name="music_unlock">잠금 해제</string>
-    <string name="music_lock_hint">5초간 누르기</string>
+    <string name="music_lock_hint">3초간 누르기</string>
+    <string name="music_unlock_hint">5초간 누르기</string>
     <!-- Accessibility name of the padlock: action label, then the hold hint. -->
     <string name="music_lock_description">%1$s, %2$s</string>
     <string name="music_empty">음악이 없어요</string>

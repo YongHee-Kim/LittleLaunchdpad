@@ -5,6 +5,7 @@ import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import com.littlelaunchpad.app.R
+import com.littlelaunchpad.app.keyboard.KeyboardPlaygroundActivity
 import com.littlelaunchpad.app.music.MusicActivity
 
 /** What one activity looks like on the home grid and which screen it opens. */
@@ -46,10 +47,19 @@ object LauncherConfig {
         target = MusicActivity::class.java,
     )
 
+    val keyboard = HomeEntry(
+        id = "keyboard",
+        labelRes = R.string.tile_keyboard,
+        iconRes = R.drawable.ic_keyboard,
+        accentColorRes = R.color.accent_sky,
+        target = KeyboardPlaygroundActivity::class.java,
+    )
+
     /** Which activity sits in which cell, per phase. Unlisted cells stay empty. */
     private val layouts: Map<Phase, Map<GridPosition, HomeEntry>> = mapOf(
         Phase.TODDLER to mapOf(
             GridPosition(row = 0, column = 0) to music,
+            GridPosition(row = 0, column = 1) to keyboard,
         ),
     )
 

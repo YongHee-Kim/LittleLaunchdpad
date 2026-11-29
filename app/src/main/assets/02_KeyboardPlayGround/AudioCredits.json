@@ -1,0 +1,173 @@
+[
+  {
+    "file": "sounds/cat.mp3",
+    "source": "https://commons.wikimedia.org/wiki/File:Meow_of_a_pleading_cat.oga",
+    "creator": "Heismark",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Meow_of_a_pleading_cat.oga?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Mono MP3 excerpt, up to five seconds, with leading silence trimmed and a short end fade on longer excerpts."
+  },
+  {
+    "file": "sounds/wolf.mp3",
+    "source": "https://commons.wikimedia.org/wiki/File:Wolf_howls.ogg",
+    "creator": "",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/8/87/Wolf_howls.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Mono MP3 excerpt, up to five seconds, with leading silence trimmed and a short end fade on longer excerpts."
+  },
+  {
+    "file": "sounds/rooster.mp3",
+    "source": "https://commons.wikimedia.org/wiki/File:Rooster_crowing.ogg",
+    "creator": "Filo gèn'",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Rooster_crowing.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Mono MP3 excerpt, up to five seconds, with leading silence trimmed and a short end fade on longer excerpts."
+  },
+  {
+    "file": "sounds/llama.mp3",
+    "source": "https://www.inaturalist.org/observations/276315617",
+    "creator": "(c) Cristal Llanos, some rights reserved (CC BY-NC)",
+    "license": "cc-by-nc",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "original": "https://static.inaturalist.org/sounds/1423949.m4a?1745891816",
+    "changes": "Mono MP3 excerpt, up to five seconds, with leading silence trimmed and a short end fade on longer excerpts."
+  },
+  {
+    "file": "sounds/horse.mp3",
+    "source": "https://commons.wikimedia.org/wiki/File:Wiehern.ogg",
+    "creator": "Hü.",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/d/db/Wiehern.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Mono MP3 excerpt, up to five seconds, with leading silence trimmed and a short end fade on longer excerpts."
+  },
+  {
+    "file": "sounds/pigeon.mp3",
+    "source": "https://www.inaturalist.org/observations/393960436",
+    "creator": "no rights reserved",
+    "license": "cc0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "original": "https://static.inaturalist.org/sounds/2131721.m4a?1787525628",
+    "changes": "Mono MP3 excerpt, up to five seconds, with leading silence trimmed and a short end fade on longer excerpts."
+  },
+  {
+    "file": "sounds/cow.mp3",
+    "source": "https://www.inaturalist.org/observations/392921166",
+    "creator": "no rights reserved",
+    "license": "cc0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "original": "https://static.inaturalist.org/sounds/2127112.m4a?1787233873",
+    "changes": "Mono MP3 excerpt, up to five seconds, with leading silence trimmed and a short end fade on longer excerpts."
+  },
+  {
+    "file": "sounds/duck.mp3",
+    "source": "https://www.inaturalist.org/observations/415631691",
+    "creator": "no rights reserved",
+    "license": "cc0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "original": "https://static.inaturalist.org/sounds/2234089.mp3?1795106517",
+    "changes": "Mono MP3 excerpt, up to five seconds, with leading silence trimmed and a short end fade on longer excerpts."
+  },
+  {
+    "file": "sounds/mouse.mp3",
+    "source": "https://www.inaturalist.org/observations/384433936",
+    "creator": "(c) morgan6315, some rights reserved (CC BY-NC)",
+    "license": "cc-by-nc",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "original": "https://static.inaturalist.org/sounds/2085159.m4a?1784858471",
+    "changes": "Mono MP3 excerpt, up to five seconds, with leading silence trimmed and a short end fade on longer excerpts."
+  },
+  {
+    "file": "sounds/sparrow.mp3",
+    "source": "https://www.inaturalist.org/observations/417148960",
+    "creator": "(c) Richard Littauer, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "original": "https://static.inaturalist.org/sounds/2242049.m4a?1795743538",
+    "changes": "Mono MP3 excerpt, up to five seconds, with leading silence trimmed and a short end fade on longer excerpts."
+  },
+  {
+    "file": "sounds/elephant.mp3",
+    "source": "https://www.inaturalist.org/observations/152494404",
+    "creator": "(c) Karthik Thrikkadeeri, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "original": "https://static.inaturalist.org/sounds/625302.wav?1679918332",
+    "changes": "Mono MP3 excerpt, up to five seconds, with leading silence trimmed and a short end fade on longer excerpts."
+  },
+  {
+    "file": "sounds/ostrich.mp3",
+    "source": "https://www.inaturalist.org/observations/257238699",
+    "creator": "(c) bukva14, some rights reserved (CC BY-NC)",
+    "license": "cc-by-nc",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "original": "https://static.inaturalist.org/sounds/1278664.mp3?1735914181",
+    "changes": "Mono MP3 excerpt, up to five seconds, with leading silence trimmed and a short end fade on longer excerpts."
+  },
+  {
+    "file": "sounds/fly.mp3",
+    "source": "https://www.inaturalist.org/observations/238999132",
+    "creator": "(c) Yves Bas, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "original": "https://static.inaturalist.org/sounds/1190070.wav?1725123713",
+    "changes": "Mono MP3 excerpt, up to five seconds, with leading silence trimmed and a short end fade on longer excerpts."
+  },
+  {
+    "file": "sounds/tiger.mp3",
+    "source": "https://www.inaturalist.org/observations/376394982",
+    "creator": "(c) randylps, some rights reserved (CC BY-NC)",
+    "license": "cc-by-nc",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "original": "https://static.inaturalist.org/sounds/2048025.mp3?1782693290",
+    "changes": "Mono MP3 excerpt, up to five seconds, with leading silence trimmed and a short end fade on longer excerpts."
+  },
+  {
+    "file": "sounds/magpie.mp3",
+    "source": "https://www.inaturalist.org/observations/414794148",
+    "creator": "(c) MIMI, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "original": "https://static.inaturalist.org/sounds/2229544.wav?1794703307",
+    "changes": "Mono MP3 excerpt, up to five seconds, with leading silence trimmed and a short end fade on longer excerpts."
+  },
+  {
+    "file": "sounds/woodpecker.mp3",
+    "source": "https://www.inaturalist.org/observations/417064719",
+    "creator": "(c) kyselinasirova, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "original": "https://static.inaturalist.org/sounds/2241575.m4a?1795707049",
+    "changes": "Mono MP3 excerpt, up to five seconds, with leading silence trimmed and a short end fade on longer excerpts."
+  },
+  {
+    "file": "sounds/cuckoo.mp3",
+    "source": "https://www.inaturalist.org/observations/392293980",
+    "creator": "no rights reserved",
+    "license": "cc0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "original": "https://static.inaturalist.org/sounds/2123933.mp3?1787027785",
+    "changes": "Mono MP3 excerpt, up to five seconds, with leading silence trimmed and a short end fade on longer excerpts."
+  },
+  {
+    "file": "sounds/nightjar.mp3",
+    "source": "https://www.inaturalist.org/observations/377779926",
+    "creator": "(c) りなべる, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "original": "https://static.inaturalist.org/sounds/2054978.m4a?1783097362",
+    "changes": "Mono MP3 excerpt, up to five seconds, with leading silence trimmed and a short end fade on longer excerpts."
+  },
+  {
+    "file": "sounds/starling.mp3",
+    "source": "https://www.inaturalist.org/observations/409103438",
+    "creator": "(c) mami_t_t, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "original": "https://static.inaturalist.org/sounds/2200564.m4a?1792298352",
+    "changes": "Mono MP3 excerpt, up to five seconds, with leading silence trimmed and a short end fade on longer excerpts."
+  }
+]

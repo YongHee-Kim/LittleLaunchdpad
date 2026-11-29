@@ -8,11 +8,11 @@ Use three equal columns and three equal rows inside the Android safe area. In th
 
 | Position | Left | Center | Right |
 | --- | --- | --- | --- |
-| Top | 음악 | Empty | Empty |
+| Top | 음악 | 키보드놀이 | Empty |
 | Middle | Empty | Empty | Empty |
 | Bottom | Empty | Empty | Empty |
 
-Empty cells show the cream background and take no taps or accessibility focus. Keep the music button in the top-left cell as other activities arrive. Parent settings use the hidden entry specified in the project plan.
+Empty cells show the cream background and take no taps or accessibility focus. Keep the music button in the top-left cell as other activities arrive. The [Keyboard Playground](../02_KeyboardPlayGround/design.md) tile sits next to it, in sky blue with a toy keyboard. Labels too long for a tile shrink from 24sp to fit on one line. Parent settings use the hidden entry specified in the project plan.
 
 ## Music button
 

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Keyboard Playground (docs/02_KeyboardPlayGround/design.md). Child-facing text is Korean. -->
+    <string name="keyboard_connect">키보드를 연결해주세요</string>
+    <string name="keyboard_press">키보드를 눌러보세요</string>
+
+    <!-- Labels for special keys, shown in the top strip as printed on the keycaps. -->
+    <string name="keyboard_key_space">Space</string>
+    <string name="keyboard_key_enter">Enter</string>
+    <string name="keyboard_key_backspace">Backspace</string>
+    <string name="keyboard_key_delete">Delete</string>
+    <string name="keyboard_key_tab">Tab</string>
+    <string name="keyboard_key_escape">Esc</string>
+    <string name="keyboard_key_shift">Shift</string>
+    <string name="keyboard_key_ctrl">Ctrl</string>
+    <string name="keyboard_key_alt">Alt</string>
+    <string name="keyboard_key_meta">⊞</string>
+    <string name="keyboard_key_caps_lock">Caps Lock</string>
+    <string name="keyboard_key_hangul">한/영</string>
+    <string name="keyboard_key_hanja">한자</string>
+    <string name="keyboard_key_home">Home</string>
+    <string name="keyboard_key_end">End</string>
+    <string name="keyboard_key_page_up">Page Up</string>
+    <string name="keyboard_key_page_down">Page Down</string>
+    <string name="keyboard_key_insert">Insert</string>
+    <string name="keyboard_key_back">뒤로</string>
+    <string name="keyboard_key_menu">메뉴</string>
+    <string name="keyboard_key_volume_up">소리 크게</string>
+    <string name="keyboard_key_volume_down">소리 작게</string>
+    <string name="keyboard_key_mute">소리 끔</string>
+</resources>

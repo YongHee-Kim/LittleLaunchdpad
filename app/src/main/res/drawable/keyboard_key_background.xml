@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Key chip in the top strip. KeyboardPlaygroundLayout scales the corner radius. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/keyboard_key_chip" />
+    <corners android:radius="14dp" />
+</shape>

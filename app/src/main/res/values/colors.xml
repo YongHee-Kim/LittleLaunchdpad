@@ -7,6 +7,7 @@
 
     <!-- Activity accents: one per activity, kept consistent everywhere it appears. -->
     <color name="accent_tangerine">#FFAC64</color>
+    <color name="accent_sky">#8DCDE6</color>
 
     <!-- Toy drum illustration. -->
     <color name="drum_body">#5798AF</color>

@@ -8,16 +8,13 @@ data class MusicTrack(
     val uri: Uri,
     val displayName: String,
 ) {
-    /** The filename without its extension, shown when the file has no title tag. */
-    val fallbackTitle: String
-        get() {
-            val dot = displayName.lastIndexOf('.')
-            return if (dot > 0) displayName.substring(0, dot) else displayName
-        }
-}
+    private val filename = displayName.substringBeforeLast('.').trim()
+    private val separator = filename.lastIndexOf('_')
 
-/** Tags read once from a song file. Null means the tag is absent. */
-data class MusicTrackInfo(
-    val title: String?,
-    val artist: String?,
-)
+    val title: String = if (separator > 0) filename.substring(0, separator).trimEnd() else filename
+    val artist: String? = if (separator > 0) {
+        filename.substring(separator + 1).trimStart().ifEmpty { null }
+    } else {
+        null
+    }
+}

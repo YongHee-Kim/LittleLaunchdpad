@@ -5,4 +5,5 @@
     <string name="home">홈</string>
     <!-- Home grid tile labels. -->
     <string name="tile_music">음악</string>
+    <string name="tile_keyboard">키보드놀이</string>
 </resources>
