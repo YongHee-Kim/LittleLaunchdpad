@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Music player palette, from docs/00_mucisplayer/basic-player.svg. -->
+    <color name="music_cream">#FFF7E7</color>
+    <color name="music_ink">#293542</color>
+    <color name="music_chip">#F1E5CE</color>
+    <color name="music_chip_pressed">#DCCBAA</color>
+    <color name="music_side">#BADAED</color>
+    <color name="music_side_pressed">#8FBEDA</color>
+    <color name="music_play">#FFAC64</color>
+    <color name="music_play_pressed">#F08A38</color>
+    <color name="music_ring">#DE763D</color>
+    <color name="music_ring_track">#33293542</color>
+</resources>

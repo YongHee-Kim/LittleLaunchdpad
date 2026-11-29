@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The toddler theme stays light (cream background, charcoal text) in dark mode too,
+         so the home screen looks the same to the child whatever the system setting. -->
+    <style name="Theme.LittleLaunchpad" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/cream_background</item>
+        <item name="android:colorBackground">@color/cream_background</item>
+        <item name="android:textColorPrimary">@color/charcoal</item>
+        <item name="android:colorAccent">@color/accent_tangerine</item>
+    </style>
+</resources>

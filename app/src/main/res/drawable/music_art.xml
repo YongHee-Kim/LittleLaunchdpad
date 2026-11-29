@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Player picture: a sailing boat on a yellow moon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="160dp"
+    android:viewportWidth="160"
+    android:viewportHeight="160">
+    <path
+        android:fillColor="#FFDA77"
+        android:pathData="M0,80A80,80 0,1 1,160 80A80,80 0,1 1,0 80Z" />
+    <path
+        android:fillColor="#DE763D"
+        android:pathData="M29,82Q79,120 128,73L120,120Q76,155 37,120Z" />
+    <path
+        android:fillColor="#467790"
+        android:pathData="M76,77L76,23L117,57Z" />
+    <path
+        android:fillColor="#FFFAF0"
+        android:pathData="M67,75L67,36L41,69Z" />
+</vector>

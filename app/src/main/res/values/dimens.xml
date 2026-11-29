@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 20 outer padding and 12 between cells in the 400 x 560 reference:
+         each cell carries half the gap as margin, the grid supplies the rest. -->
+    <dimen name="home_grid_padding">14dp</dimen>
+    <dimen name="home_cell_margin">6dp</dimen>
+    <dimen name="tile_corner_radius">24dp</dimen>
+    <dimen name="tile_padding">10dp</dimen>
+    <dimen name="tile_label_gap">8dp</dimen>
+    <dimen name="tile_label_text_size">24sp</dimen>
+</resources>

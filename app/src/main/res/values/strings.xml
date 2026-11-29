@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">리틀 런치패드</string>
+    <!-- Shared return-home control used by every activity built for this app. -->
+    <string name="home">홈</string>
+    <!-- Home grid tile labels. -->
+    <string name="tile_music">음악</string>
+</resources>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Basic music player. Child positions come from MusicPlayerLayout, not from this file. -->
+<com.littlelaunchpad.app.music.MusicPlayerLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/music_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <com.littlelaunchpad.app.music.MusicControlButton
+        android:id="@+id/music_home_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
+
+    <com.littlelaunchpad.app.music.MusicLockButton
+        android:id="@+id/music_lock_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
+
+    <ImageView
+        android:id="@+id/music_art"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no"
+        android:scaleType="fitCenter"
+        android:src="@drawable/music_art" />
+
+    <TextView
+        android:id="@+id/music_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:maxLines="1"
+        android:textColor="@color/music_ink"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/music_artist"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:maxLines="1"
+        android:textColor="@color/music_ink"
+        android:textStyle="bold" />
+
+    <com.littlelaunchpad.app.music.MusicControlButton
+        android:id="@+id/music_previous_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
+
+    <com.littlelaunchpad.app.music.MusicControlButton
+        android:id="@+id/music_play_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
+
+    <com.littlelaunchpad.app.music.MusicControlButton
+        android:id="@+id/music_next_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
+
+</com.littlelaunchpad.app.music.MusicPlayerLayout>

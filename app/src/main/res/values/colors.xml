@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Toddler theme, shared across the launcher and its activities. -->
+    <color name="cream_background">#FFF7E7</color>
+    <color name="charcoal">#293542</color>
+    <color name="pressed_overlay">#33000000</color>
+
+    <!-- Activity accents: one per activity, kept consistent everywhere it appears. -->
+    <color name="accent_tangerine">#FFAC64</color>
+
+    <!-- Toy drum illustration. -->
+    <color name="drum_body">#5798AF</color>
+    <color name="drum_skin">#FFF1CC</color>
+    <color name="drum_rim">#DF7653</color>
+</resources>

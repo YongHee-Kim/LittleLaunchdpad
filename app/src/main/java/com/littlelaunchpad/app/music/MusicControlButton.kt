@@ -1,0 +1,123 @@
+package com.littlelaunchpad.app.music
+
+import android.content.Context
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.RectF
+import android.graphics.Typeface
+import android.graphics.drawable.Drawable
+import android.util.AttributeSet
+import android.view.View
+import android.widget.Button
+import androidx.annotation.ColorRes
+import androidx.annotation.DrawableRes
+import androidx.appcompat.content.res.AppCompatResources
+import com.littlelaunchpad.app.R
+import kotlin.math.roundToInt
+
+/**
+ * A rounded player button with a picture above or beside one bold Korean label. It draws
+ * itself from a reference design box and scales with its size, so the whole player can scale
+ * uniformly on any screen.
+ */
+class MusicControlButton @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+) : View(context, attrs) {
+
+    /** Geometry in reference units of a [refWidth] x [refHeight] box. */
+    class Style(
+        val refWidth: Float,
+        val refHeight: Float,
+        val cornerRadius: Float,
+        val labelSize: Float,
+        val labelCenterX: Float,
+        val labelBaseline: Float,
+        @param:ColorRes val colorRes: Int,
+        @param:ColorRes val pressedColorRes: Int,
+    )
+
+    private var style: Style? = null
+    private var icon: Drawable? = null
+    private var iconRes = 0
+    private val iconRect = RectF()
+    private var label = ""
+
+    private val backgroundPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        typeface = Typeface.DEFAULT_BOLD
+        textAlign = Paint.Align.CENTER
+        color = context.getColor(R.color.music_ink)
+    }
+    private val bounds = RectF()
+    private var color = 0
+    private var pressedColor = 0
+
+    init {
+        isClickable = true
+        isFocusable = true
+    }
+
+    fun setStyle(style: Style) {
+        this.style = style
+        color = context.getColor(style.colorRes)
+        pressedColor = context.getColor(style.pressedColorRes)
+        invalidate()
+    }
+
+    /** Sets the picture, drawn in [iconBox] (reference units), and the label read aloud. */
+    fun setContent(@DrawableRes iconRes: Int, iconBox: RectF, label: String) {
+        if (this.iconRes != iconRes) {
+            this.iconRes = iconRes
+            icon = AppCompatResources.getDrawable(context, iconRes)?.mutate()
+        }
+        iconRect.set(iconBox)
+        if (this.label != label) {
+            this.label = label
+            contentDescription = label
+        }
+        invalidate()
+    }
+
+    override fun setEnabled(enabled: Boolean) {
+        super.setEnabled(enabled)
+        alpha = if (enabled) 1f else DISABLED_ALPHA
+    }
+
+    override fun drawableStateChanged() {
+        super.drawableStateChanged()
+        invalidate()
+    }
+
+    override fun onDraw(canvas: Canvas) {
+        val style = style ?: return
+        val s = width / style.refWidth
+
+        bounds.set(0f, 0f, width.toFloat(), height.toFloat())
+        backgroundPaint.color = if (isPressed) pressedColor else color
+        canvas.drawRoundRect(bounds, style.cornerRadius * s, style.cornerRadius * s, backgroundPaint)
+
+        icon?.let {
+            it.setBounds(
+                (iconRect.left * s).roundToInt(),
+                (iconRect.top * s).roundToInt(),
+                (iconRect.right * s).roundToInt(),
+                (iconRect.bottom * s).roundToInt(),
+            )
+            it.draw(canvas)
+        }
+
+        labelPaint.textSize = style.labelSize * s
+        val maxWidth = width - 2 * LABEL_MARGIN * s
+        val labelWidth = labelPaint.measureText(label)
+        if (labelWidth > maxWidth && labelWidth > 0f) labelPaint.textSize *= maxWidth / labelWidth
+        canvas.drawText(label, style.labelCenterX * s, style.labelBaseline * s, labelPaint)
+    }
+
+    override fun getAccessibilityClassName(): CharSequence = Button::class.java.name
+
+    companion object {
+        const val DISABLED_ALPHA = 0.35f
+        private const val LABEL_MARGIN = 6f
+    }
+}

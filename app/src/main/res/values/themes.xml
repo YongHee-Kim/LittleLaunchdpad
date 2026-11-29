@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.LittleLaunchpad" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/cream_background</item>
+        <item name="android:colorBackground">@color/cream_background</item>
+        <item name="android:textColorPrimary">@color/charcoal</item>
+        <item name="android:colorAccent">@color/accent_tangerine</item>
+    </style>
+
+    <!-- Bold Korean label under a picture: home tiles and the shared Home control. -->
+    <style name="TextAppearance.LittleLaunchpad.TileLabel" parent="android:TextAppearance">
+        <item name="android:textSize">@dimen/tile_label_text_size</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/charcoal</item>
+    </style>
+</resources>

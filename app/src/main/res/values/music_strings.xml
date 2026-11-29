@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Music player (docs/00_mucisplayer/design.md). Child-facing text is Korean. -->
+    <string name="music_home">홈</string>
+    <string name="music_previous">이전</string>
+    <string name="music_play">재생</string>
+    <string name="music_stop">정지</string>
+    <string name="music_next">다음</string>
+    <string name="music_lock">잠금</string>
+    <string name="music_unlock">잠금 해제</string>
+    <string name="music_lock_hint">5초간 누르기</string>
+    <!-- Accessibility name of the padlock: action label, then the hold hint. -->
+    <string name="music_lock_description">%1$s, %2$s</string>
+    <string name="music_empty">음악이 없어요</string>
+    <string name="music_unknown_artist">가수 정보 없음</string>
+    <string name="music_picker_unavailable">폴더를 고를 수 없어요</string>
+</resources>
