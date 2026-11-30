@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>보호자 설정</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: Canvas; color: CanvasText; font: 16px Roboto, system-ui, sans-serif; }
+main { max-width: 480px; margin: auto; }
+header { min-height: 56px; display: flex; align-items: center; padding: 0 16px; }
+button, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+header button, .row, .preference { border: 0; background: transparent; text-align: start; }
+header button { min-height: 48px; }
+h1 { margin: 8px 16px 24px; font-size: 28px; font-weight: 400; }
+.row, .preference { display: block; width: 100%; min-height: 56px; padding: 12px 16px; }
+.preference small { display: block; margin-top: 4px; font-size: 14px; color: GrayText; }
+button:active { background: ButtonFace; }
+article { padding: 16px; }
+article:has(.preference) { padding: 0; }
+select { margin: 16px 0; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 20px; background: #fff8e9; touch-action: none; }
+.tile { height: 154px; display: grid; place-items: center; background: #ffb277; color: #352e27; border-radius: 18px; font-weight: bold; }
+.tile:nth-child(2) { background: #aed9eb; }
+</style><main id="screen"></main>
+<script>
+const screenEl=document.querySelector('main');
+const names=['전체 설정','음악 플레이어','키보드놀이'];
+let folder='우리 동요';
+function show(page){
+ const home=page==='홈', menu=page==='설정', picker=page==='폴더 선택';
+ const back=menu?'홈':picker?names[1]:'설정';
+ screenEl.innerHTML=home?'<div class="grid"><div class="tile">음악</div><div class="tile">키보드놀이</div><div></div></div>':
+ '<header><button id="back">‹ '+(menu?'홈으로':'뒤로')+'</button></header><h1>'+page+'</h1>';
+ if(home){
+ const grid=screenEl.firstChild;
+ let start;
+ grid.onpointerdown=e=>{start=[e.clientX,e.clientY];grid.setPointerCapture(e.pointerId)};
+ grid.onpointerup=e=>{if(!start)return;const dx=e.clientX-start[0];if(dx>=grid.clientWidth/3 && dx>=2*Math.abs(e.clientY-start[1]))show('설정');start=null};
+ return;
+ }
+ document.querySelector('#back').onclick=()=>show(back);
+ if(menu){for(const name of names){const b=document.createElement('button');b.className='row';b.textContent=name;b.onclick=()=>show(name);screenEl.append(b)}return}
+ const card=document.createElement('article');screenEl.append(card);
+ if(picker){card.innerHTML='<label>예시 폴더<br><select><option>우리 동요</option><option>잠자리 음악</option></select></label><br><button class="action">이 폴더 사용</button>';card.querySelector('select').value=folder;card.querySelector('button').onclick=()=>{folder=card.querySelector('select').value;show(names[1])};return}
+ if(page===names[1]){card.innerHTML='<button class="preference">음악 폴더<small>'+folder+'</small></button>';card.querySelector('button').onclick=()=>show('폴더 선택')}
+ else card.textContent='아직 설정 항목이 없어요.';
+}
+show('설정');
+</script></html>

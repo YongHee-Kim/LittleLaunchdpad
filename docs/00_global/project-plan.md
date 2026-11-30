@@ -17,7 +17,7 @@ The current phase determines which activities the child can open. A later phase 
 - Give each activity a stable position. Leave unused cells as plain background so they do not look tappable. Retiring an activity frees its slot without shifting the others.
 - Pair each icon with a short Korean label. For example, a music activity could use a drum and the label "음악". The picture should be recognizable to a child who cannot read yet.
 - Make returning home consistent. Within an activity built for this app, use the same large house icon labeled "홈". Check the return path separately for activities provided by another app.
-- Keep settings off the child-facing grid. A hidden cheat code will open the parent page. The parent will specify the code later. Leave the gesture and its implementation undecided until then.
+- Keep settings off the child-facing grid. Swipe left to right across the first row to open [parent settings](settings.md).
 
 ## Toddler visual theme
 
