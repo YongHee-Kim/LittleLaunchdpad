@@ -1,5 +1,6 @@
 package com.littlelaunchpad.app.music
 
+import com.littlelaunchpad.app.settings.agent.ScreenOrientation
 import android.content.ActivityNotFoundException
 import android.graphics.RectF
 import android.media.AudioManager
@@ -51,6 +52,11 @@ class MusicActivity : ComponentActivity(), MusicPlaybackController.Listener {
         override fun handleOnBackPressed() {
             if (!locked) leavePlayer()
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        ScreenOrientation.applyTo(this)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

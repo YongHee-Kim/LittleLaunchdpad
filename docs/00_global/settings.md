@@ -10,7 +10,7 @@ Use the standard Android Settings preference layout and the device theme through
 
 On the launcher, swipe from left to right across the first row, starting on either a tile or the empty cell. As a starting threshold, require horizontal travel of at least one third of the row width and at least twice the vertical travel. Recognize the gesture on release and suppress the tile tap. Short drags cancel. Ordinary taps still launch the activity. Swipes beginning in other rows do nothing. Keep the home grid free of settings controls.
 
-Show "설정" with three rows in order: "전체 설정", "음악 플레이어", and "키보드놀이". Each opens its own page. The header back button and Android Back return to the menu, then to the launcher. The global and keyboard pages initially show "아직 설정 항목이 없어요." The shell owns navigation and global settings. Each feature supplies its own settings page. If one fails to load, show "설정을 열 수 없어요." on that page and keep Back available.
+Show "설정" with three rows in order: "전체 설정", "음악 플레이어", and "키보드놀이". Each opens its own page. The header back button and Android Back return to the menu, then to the launcher. The global page has a switch labeled "역방향 세로 모드" (reverse portrait). It defaults to off. Enabling it requests a 180-degree portrait rotation across all app screens and saves the choice across restarts. Turning it off restores device-controlled orientation. The keyboard page shows "아직 설정 항목이 없어요." The shell owns navigation and global settings. Each feature supplies its own settings page. If one fails to load, show "설정을 열 수 없어요." on that page and keep Back available.
 
 ## Music folder
 

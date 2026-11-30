@@ -1,11 +1,16 @@
 package com.littlelaunchpad.app.home
 
+import com.littlelaunchpad.app.settings.agent.ScreenOrientation
 import android.content.Intent
 import android.graphics.Paint
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.util.TypedValue
 import android.view.View
+import android.view.MotionEvent
+import android.view.ViewConfiguration
+import com.littlelaunchpad.app.settings.agent.SettingsActivity
+import kotlin.math.abs
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.GridLayout
@@ -25,6 +30,11 @@ class HomeActivity : ComponentActivity() {
     /** Ignores repeated taps while an activity is already opening. */
     private var launching = false
 
+    override fun onStart() {
+        super.onStart()
+        ScreenOrientation.applyTo(this)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableChildEdgeToEdge()
         super.onCreate(savedInstanceState)
@@ -33,6 +43,50 @@ class HomeActivity : ComponentActivity() {
         val grid = findViewById<GridLayout>(R.id.home_grid)
         applySafeAreaPadding(grid)
         populate(grid, LauncherConfig.tilesFor(LauncherConfig.currentPhase))
+    }
+
+    private var trackingRow = false
+    private var dragged = false
+    private var startX = 0f
+    private var startY = 0f
+
+    override fun dispatchTouchEvent(event: MotionEvent): Boolean {
+        val grid = findViewById<GridLayout>(R.id.home_grid)
+        when (event.actionMasked) {
+            MotionEvent.ACTION_DOWN -> {
+                val row = grid.getChildAt(0)
+                val bounds = android.graphics.Rect()
+                row.getGlobalVisibleRect(bounds)
+                trackingRow = event.rawY >= bounds.top && event.rawY < bounds.bottom &&
+                    event.x >= grid.paddingLeft && event.x < grid.width - grid.paddingRight
+                dragged = false
+                startX = event.rawX
+                startY = event.rawY
+            }
+            MotionEvent.ACTION_POINTER_DOWN -> trackingRow = false
+            MotionEvent.ACTION_MOVE, MotionEvent.ACTION_UP -> if (trackingRow) {
+                val dx = event.rawX - startX
+                val dy = abs(event.rawY - startY)
+                if (!dragged && maxOf(abs(dx), dy) > ViewConfiguration.get(this).scaledTouchSlop) {
+                    dragged = true
+                    val cancel = MotionEvent.obtain(event)
+                    cancel.action = MotionEvent.ACTION_CANCEL
+                    super.dispatchTouchEvent(cancel)
+                    cancel.recycle()
+                }
+                if (event.actionMasked == MotionEvent.ACTION_UP) {
+                    trackingRow = false
+                    val width = grid.width - grid.paddingLeft - grid.paddingRight
+                    if (!launching && dx >= width / 3f && dx >= 2 * dy) {
+                        launching = true
+                        startActivity(Intent(this, SettingsActivity::class.java))
+                    }
+                }
+                if (dragged) return true
+            }
+            MotionEvent.ACTION_CANCEL -> trackingRow = false
+        }
+        return super.dispatchTouchEvent(event) || trackingRow
     }
 
     override fun onResume() {

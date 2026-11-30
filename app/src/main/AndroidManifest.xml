@@ -19,6 +19,9 @@
             </intent-filter>
         </activity>
 
+        <activity android:name=".settings.agent.SettingsActivity" android:exported="false"
+            android:theme="@android:style/Theme.DeviceDefault.Settings" />
+
         <!-- Implemented in the music feature package (docs/00_mucisplayer). -->
         <activity
             android:name=".music.MusicActivity"

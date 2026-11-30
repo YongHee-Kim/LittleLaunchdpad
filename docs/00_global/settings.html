@@ -42,6 +42,7 @@ function show(page){
  const card=document.createElement('article');screenEl.append(card);
  if(picker){card.innerHTML='<label>예시 폴더<br><select><option>우리 동요</option><option>잠자리 음악</option></select></label><br><button class="action">이 폴더 사용</button>';card.querySelector('select').value=folder;card.querySelector('button').onclick=()=>{folder=card.querySelector('select').value;show(names[1])};return}
  if(page===names[1]){card.innerHTML='<button class="preference">음악 폴더<small>'+folder+'</small></button>';card.querySelector('button').onclick=()=>show('폴더 선택')}
+ else if(page===names[0]){card.innerHTML='<label><input type=checkbox> 역방향 세로 모드</label><p>앱 화면을 세로 방향으로 180도 회전합니다.</p>';const toggle=card.querySelector('input');toggle.checked=screenEl.style.rotate==='180deg';toggle.onchange=()=>{screenEl.style.rotate=toggle.checked?'180deg':'0deg'}}
  else card.textContent='아직 설정 항목이 없어요.';
 }
 show('설정');

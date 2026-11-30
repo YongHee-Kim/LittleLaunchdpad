@@ -1,5 +1,6 @@
 package com.littlelaunchpad.app.keyboard
 
+import com.littlelaunchpad.app.settings.agent.ScreenOrientation
 import android.graphics.RectF
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
@@ -73,6 +74,7 @@ class KeyboardPlaygroundActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
+        ScreenOrientation.applyTo(this)
         sounds = AnimalSoundPlayer(assets).apply {
             preload(animals.values.flatMap { it.sounds }.toSet())
         }
