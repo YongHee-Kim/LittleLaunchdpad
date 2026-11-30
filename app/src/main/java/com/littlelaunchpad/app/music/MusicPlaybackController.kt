@@ -48,7 +48,7 @@ object MusicPlaybackController {
     ) {
         val currentTrack: MusicTrack? get() = if (status == Status.READY) tracks.getOrNull(index) else null
         val canPlay: Boolean get() = currentTrack != null
-        val hasPrevious: Boolean get() = canPlay && index > 0
+        val hasPrevious: Boolean get() = canPlay
         val hasNext: Boolean get() = canPlay
     }
 
@@ -155,9 +155,9 @@ object MusicPlaybackController {
         if (state.isPlaying) setState(state.copy(isPlaying = false))
     }
 
-    /** Selects the previous song from its beginning, keeping the playing or stopped state. */
+    /** Selects the previous song, wrapping to the last while keeping the playing or stopped state. */
     fun previous() {
-        if (state.hasPrevious) select(state.index - 1)
+        if (state.hasPrevious) select(if (state.index == 0) state.tracks.lastIndex else state.index - 1)
     }
 
     /** Selects the next song, wrapping to the first while keeping the playing or stopped state. */
@@ -236,7 +236,7 @@ object MusicPlaybackController {
 
     private fun onTrackEnded(token: Int) {
         if (token != playToken || !state.isPlaying) return
-        if (state.index < state.tracks.lastIndex) startFrom(state.index + 1) else stopAtQueueEnd()
+        if (state.index < state.tracks.lastIndex) startFrom(state.index + 1) else stop()
     }
 
     private fun onTrackPlaying(token: Int) {

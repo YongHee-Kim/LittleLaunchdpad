@@ -31,9 +31,10 @@ class MusicPlayerLayout @JvmOverloads constructor(
     private val slots: Map<Int, Slot> = mapOf(
         R.id.music_home_button to Slot(Anchor.TOP_START, RectF(20f, 20f, 105f, 68f)),
         R.id.music_lock_button to Slot(Anchor.TOP_END, RectF(236f, 20f, 380f, 80f)),
-        R.id.music_art to Slot(Anchor.MIDDLE, RectF(120f, 100f, 280f, 260f)),
+        R.id.music_track_count to Slot(Anchor.TOP_END, RectF(236f, 84f, 380f, 104f), textSize = 15f),
+        R.id.music_instrument to Slot(Anchor.MIDDLE, RectF(120f, 100f, 280f, 260f)),
         R.id.music_title to Slot(Anchor.MIDDLE, RectF(20f, 280f, 380f, 344f), textSize = 44f),
-        R.id.music_artist to Slot(Anchor.MIDDLE, RectF(20f, 348f, 380f, 386f), textSize = 24f),
+        R.id.music_artist to Slot(Anchor.MIDDLE, RectF(20f, 348f, 380f, 386f), textSize = 18f),
         R.id.music_previous_button to Slot(Anchor.BOTTOM, RectF(20f, 411f, 118f, 525f)),
         R.id.music_play_button to Slot(Anchor.BOTTOM, RectF(128f, 391f, 272f, 535f)),
         R.id.music_next_button to Slot(Anchor.BOTTOM, RectF(282f, 411f, 380f, 525f)),
@@ -110,7 +111,7 @@ class MusicPlayerLayout @JvmOverloads constructor(
     private companion object {
         const val REF_WIDTH = 400f
         const val REF_HEIGHT = 560f
-        const val TOP_GROUP_BOTTOM = 80f
+        const val TOP_GROUP_BOTTOM = 104f
         const val MIDDLE_GROUP_TOP = 100f
         const val MIDDLE_GROUP_BOTTOM = 386f
         const val BOTTOM_GROUP_TOP = 391f

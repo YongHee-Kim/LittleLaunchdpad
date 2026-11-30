@@ -1,20 +1,24 @@
 package com.littlelaunchpad.app.music
 
-import com.littlelaunchpad.app.settings.agent.ScreenOrientation
 import android.content.ActivityNotFoundException
 import android.graphics.RectF
 import android.media.AudioManager
 import android.net.Uri
 import android.os.Bundle
 import android.provider.DocumentsContract
+import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.view.isInvisible
 import com.littlelaunchpad.app.R
 import com.littlelaunchpad.app.music.MusicPlaybackController.State
 import com.littlelaunchpad.app.music.MusicPlaybackController.Status
+import com.littlelaunchpad.app.music.agent.DrumInstrument
+import com.littlelaunchpad.app.music.agent.DrumSoundPlayer
+import com.littlelaunchpad.app.settings.agent.ScreenOrientation
 import com.littlelaunchpad.app.ui.applySafeAreaPadding
 import com.littlelaunchpad.app.ui.enableChildEdgeToEdge
 
@@ -32,11 +36,15 @@ class MusicActivity : ComponentActivity(), MusicPlaybackController.Listener {
 
     private lateinit var homeButton: MusicControlButton
     private lateinit var lockButton: MusicLockButton
+    private lateinit var trackCountView: TextView
+    private lateinit var instrumentButton: ImageButton
     private lateinit var titleView: TextView
     private lateinit var artistView: TextView
     private lateinit var previousButton: MusicControlButton
     private lateinit var playButton: MusicControlButton
     private lateinit var nextButton: MusicControlButton
+    private var instrument: DrumInstrument? = null
+    private var drumSounds: DrumSoundPlayer? = null
 
     /** While locked, every player button is dimmed and disabled and Back is ignored. */
     private var locked = false
@@ -78,10 +86,26 @@ class MusicActivity : ComponentActivity(), MusicPlaybackController.Listener {
         onMusicStateChanged(controller.state)
     }
 
+    override fun onResume() {
+        super.onResume()
+        drumSounds = DrumSoundPlayer(this)
+    }
+
+    override fun onPause() {
+        drumSounds?.release()
+        drumSounds = null
+        super.onPause()
+    }
+
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putBoolean(STATE_LOCKED, locked)
         outState.putBoolean(STATE_AWAITING_FOLDER, awaitingFolder)
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        updateKeepScreenOn(controller.state.isPlaying, hasFocus)
     }
 
     override fun onDestroy() {
@@ -113,6 +137,12 @@ class MusicActivity : ComponentActivity(), MusicPlaybackController.Listener {
             onHoldComplete = {
                 locked = !locked
                 render(controller.state)
+            }
+        }
+        trackCountView = findViewById(R.id.music_track_count)
+        instrumentButton = findViewById<ImageButton>(R.id.music_instrument).apply {
+            setOnClickListener {
+                if (!locked) instrument?.let { drumSounds?.play(it) }
             }
         }
         titleView = findViewById(R.id.music_title)
@@ -164,10 +194,15 @@ class MusicActivity : ComponentActivity(), MusicPlaybackController.Listener {
     // Controller callbacks
 
     override fun onMusicStateChanged(state: State) {
+        updateKeepScreenOn(state.isPlaying, hasWindowFocus())
         if (state.status == Status.ACCESS_LOST && !awaitingFolder) {
             launchFolderPicker(state.folder)
         }
         render(state)
+    }
+
+    private fun updateKeepScreenOn(isPlaying: Boolean, hasFocus: Boolean) {
+        window.decorView.keepScreenOn = isPlaying && hasFocus
     }
 
     override fun onMusicTrackFailed() {
@@ -188,6 +223,9 @@ class MusicActivity : ComponentActivity(), MusicPlaybackController.Listener {
         val artist = track?.let { it.artist ?: getString(R.string.music_unknown_artist) }.orEmpty()
         showText(titleView, title)
         showText(artistView, artist)
+        renderInstrument(track?.displayName?.let(DrumInstrument::forFilename))
+        val trackNumber = if (track == null) 0 else state.index + 1
+        trackCountView.text = getString(R.string.music_track_count, trackNumber, state.tracks.size)
 
         if (state.isPlaying) {
             playButton.setContent(R.drawable.music_ic_stop, STOP_ICON, getString(R.string.music_stop))
@@ -201,6 +239,19 @@ class MusicActivity : ComponentActivity(), MusicPlaybackController.Listener {
         playButton.isEnabled = unlocked && state.canPlay
         nextButton.isEnabled = unlocked && state.hasNext
         lockButton.setLocked(locked)
+    }
+
+    private fun renderInstrument(selected: DrumInstrument?) {
+        if (instrument != selected) {
+            instrument = selected
+            instrumentButton.setImageResource(selected?.pictureRes ?: 0)
+            instrumentButton.contentDescription = selected?.let {
+                getString(R.string.music_instrument_action, getString(it.nameRes))
+            }
+        }
+        instrumentButton.isInvisible = selected == null
+        instrumentButton.isEnabled = selected != null && !locked
+        instrumentButton.alpha = if (locked) MusicControlButton.DISABLED_ALPHA else 1f
     }
 
     /** One line, trailing dots on overflow; accessibility services get the full text. */

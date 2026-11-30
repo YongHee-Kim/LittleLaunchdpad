@@ -12,7 +12,17 @@
     <string name="music_unlock_hint">5초간 누르기</string>
     <!-- Accessibility name of the padlock: action label, then the hold hint. -->
     <string name="music_lock_description">%1$s, %2$s</string>
+    <string name="music_track_count" translatable="false">%1$d / %2$d</string>
     <string name="music_empty">음악이 없어요</string>
     <string name="music_unknown_artist">가수 정보 없음</string>
     <string name="music_picker_unavailable">폴더를 고를 수 없어요</string>
+    <string name="music_instrument_action">%1$s 소리 내기</string>
+    <string name="music_instrument_kick">베이스 드럼</string>
+    <string name="music_instrument_snare">스네어 드럼</string>
+    <string name="music_instrument_high_tom">하이 탐</string>
+    <string name="music_instrument_mid_tom">미드 탐</string>
+    <string name="music_instrument_floor_tom">플로어 탐</string>
+    <string name="music_instrument_hi_hat">하이햇</string>
+    <string name="music_instrument_crash">크래시 심벌</string>
+    <string name="music_instrument_ride">라이드 심벌</string>
 </resources>
