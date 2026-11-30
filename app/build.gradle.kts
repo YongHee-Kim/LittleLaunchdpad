@@ -1,5 +1,11 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
+}
+
+val apkVersion = Properties().apply {
+    rootProject.file("apk-version.properties").inputStream().use { load(it) }
 }
 
 android {
@@ -10,8 +16,8 @@ android {
         applicationId = "com.littlelaunchpad.app"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = (providers.gradleProperty("apkVersionCode").orNull ?: apkVersion.getProperty("apkVersionCode")).toInt()
+        versionName = providers.gradleProperty("apkVersionName").orNull ?: apkVersion.getProperty("apkVersionName")
     }
 
     buildTypes {

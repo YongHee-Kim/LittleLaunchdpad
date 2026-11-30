@@ -20,3 +20,15 @@ A Korean-language Android launcher that grows with one child from 18 months to a
 - Keep agent-maintained code in an `agent` package within each feature's source tree. Store agent-maintained data in a corresponding assets folder such as `assets/music/agent/`.
 - Keep human-curated data and original resources in a sibling folder such as `assets/music/human/`. For example, keep the editable playlist at `assets/music/human/playlist.json` and recordings under `assets/music/human/audio/`. Agents should edit these originals only when explicitly asked. Write generated output to the agent-owned folder.
 - Where Android requires a specific resource directory, include the owner and feature in the filename, for example `res/drawable/human_music_cover.png`.
+
+### Debug APK builds and versioning
+
+After implementing or updating a feature, run [build-debug.bat](build-debug.bat) from the repository root. Use `.\build-debug.bat minor` for a new feature, `.\build-debug.bat` for an update or rebuild, and `.\build-debug.bat major` only for an explicitly requested major release. The script builds the APK and records the successful version in [apk-version.properties](apk-version.properties) without using AI tokens.
+
+After each successful debug APK build, stage the changes included in that build and the updated `apk-version.properties` file. Commit them together in Git with a message that describes the change.
+
+Use semantic versioning (`MAJOR.MINOR.PATCH`). Every new APK build must have a higher version than the previous build.
+
+- A new feature, defined by its own subfolder under `docs/`, increments the minor version and resets the patch to zero (for example, `0.2.3` to `0.3.0`).
+- An update to an existing feature or a rebuild increments the patch version (for example, `0.2.3` to `0.2.4`).
+- Increment the major version only when the user explicitly requests it. Reset the minor and patch to zero (for example, `0.2.3` to `1.0.0`).
