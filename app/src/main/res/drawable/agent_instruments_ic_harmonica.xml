@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Harmonica for the 하모니카 home tile, in the drum's bold-outline style. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="64dp"
+    android:viewportWidth="96"
+    android:viewportHeight="64">
+    <!-- Cover plates -->
+    <path
+        android:fillColor="@color/instruments_harmonica_plate_dark"
+        android:pathData="M12,14 H84 a9,9 0 0,1 9,9 V41 a9,9 0 0,1 -9,9 H12 a9,9 0 0,1 -9,-9 V23 a9,9 0 0,1 9,-9 z"
+        android:strokeColor="@color/charcoal"
+        android:strokeLineJoin="round"
+        android:strokeWidth="3" />
+    <path
+        android:fillColor="@color/instruments_harmonica_plate_light"
+        android:pathData="M12,17 H84 a6,6 0 0,1 6,6 V27 H6 V23 a6,6 0 0,1 6,-6 z" />
+    <!-- Comb -->
+    <path
+        android:fillColor="@color/instruments_harmonica_comb"
+        android:pathData="M3,27 H93 V37 H3 z"
+        android:strokeColor="@color/charcoal"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2" />
+    <!-- Ten holes -->
+    <path
+        android:fillColor="@color/instruments_harmonica_hole"
+        android:pathData="M5,29.5 h5 v5 h-5 z M14,29.5 h5 v5 h-5 z M23,29.5 h5 v5 h-5 z M32,29.5 h5 v5 h-5 z M41,29.5 h5 v5 h-5 z M50,29.5 h5 v5 h-5 z M59,29.5 h5 v5 h-5 z M68,29.5 h5 v5 h-5 z M77,29.5 h5 v5 h-5 z M86,29.5 h5 v5 h-5 z" />
+</vector>

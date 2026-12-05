@@ -1,0 +1,12 @@
+{
+  "name": "instruments-reference",
+  "private": true,
+  "description": "Renders reference audio from tonalics.com's own synthesizers in a local Chromium browser, for the native fidelity tests in app/src/test.",
+  "type": "module",
+  "scripts": {
+    "harmonica": "node render-tonalics.mjs harmonica"
+  },
+  "dependencies": {
+    "playwright-core": "1.47.2"
+  }
+}

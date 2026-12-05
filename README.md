@@ -6,6 +6,7 @@ A Korean-language Android launcher that grows with one child from 18 months to a
 - [Music player design](docs/00_mucisplayer/design.md)
 - [Home screen design](docs/00_global/home-screen.md)
 - [Keyboard Playground design and animal sounds](docs/02_KeyboardPlayGround/design.md)
+- [Instruments: harmonica design and sound checks](docs/03_Instruments/design.md), [sound research](docs/03_Instruments/sound-synthesis.md) and [tasks](docs/03_Instruments/tasks.md)
 
 ## Project guidelines
 

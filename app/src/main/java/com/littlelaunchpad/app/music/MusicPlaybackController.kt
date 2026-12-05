@@ -1,6 +1,9 @@
 package com.littlelaunchpad.app.music
 
 import android.content.Context
+import android.media.AudioAttributes
+import android.media.AudioFocusRequest
+import android.media.AudioManager
 import android.net.Uri
 import android.os.Handler
 import android.os.Looper
@@ -18,6 +21,9 @@ import java.util.concurrent.Executors
  * keep the current song and playing state when the parent switches layouts.
  *
  * All public methods run on the main thread. Playback uses LibVLC (stable 3.x API).
+ *
+ * While a song plays the controller holds audio focus. When another app or an instrument screen
+ * takes the focus for good, the music stops, as the stop button would.
  */
 @MainThread
 object MusicPlaybackController {
@@ -82,6 +88,7 @@ object MusicPlaybackController {
     private var libVlc: LibVLC? = null
     private var player: MediaPlayer? = null
     private var openFile: ParcelFileDescriptor? = null
+    private var focusRequest: AudioFocusRequest? = null
 
     fun init(context: Context) {
         if (!::appContext.isInitialized) {
@@ -152,6 +159,7 @@ object MusicPlaybackController {
     /** Goes silent; the selected song will start again from its beginning. */
     fun stop() {
         stopPlayer()
+        releaseAudioFocus()
         if (state.isPlaying) setState(state.copy(isPlaying = false))
     }
 
@@ -183,6 +191,7 @@ object MusicPlaybackController {
         var i = start
         while (i < tracks.size) {
             if (startTrack(tracks[i])) {
+                holdAudioFocus()
                 setState(state.copy(index = i, isPlaying = true))
                 if (failed) notifyTrackFailed()
                 return
@@ -196,6 +205,7 @@ object MusicPlaybackController {
 
     private fun stopAtQueueEnd() {
         stopPlayer()
+        releaseAudioFocus()
         setState(state.copy(index = 0, isPlaying = false))
     }
 
@@ -255,11 +265,40 @@ object MusicPlaybackController {
     private fun release() {
         generation++
         stopPlayer()
+        releaseAudioFocus()
         player?.release()
         player = null
         libVlc?.release()
         libVlc = null
         state = State()
+    }
+
+    private fun holdAudioFocus() {
+        if (focusRequest != null) return
+        val manager = appContext.getSystemService(AudioManager::class.java) ?: return
+        val request = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
+            .setAudioAttributes(
+                AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_MEDIA)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                    .build(),
+            )
+            .setOnAudioFocusChangeListener({ change ->
+                // Short interruptions such as notifications are left alone.
+                if (change == AudioManager.AUDIOFOCUS_LOSS) {
+                    focusRequest = null
+                    stop()
+                }
+            }, mainHandler)
+            .build()
+        manager.requestAudioFocus(request)
+        focusRequest = request
+    }
+
+    private fun releaseAudioFocus() {
+        val request = focusRequest ?: return
+        focusRequest = null
+        appContext.getSystemService(AudioManager::class.java)?.abandonAudioFocusRequest(request)
     }
 
     private fun setState(newState: State) {

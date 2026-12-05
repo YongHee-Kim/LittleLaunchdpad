@@ -32,6 +32,13 @@
             android:name=".keyboard.KeyboardPlaygroundActivity"
             android:configChanges="keyboard|keyboardHidden|navigation"
             android:exported="false" />
+
+        <!-- Harmonica (docs/03_Instruments). Always landscape. -->
+        <activity
+            android:name=".instruments.agent.harmonica.HarmonicaActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape" />
     </application>
 
 </manifest>

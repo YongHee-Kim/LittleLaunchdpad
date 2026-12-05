@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Instruments (docs/03_Instruments). -->
+<resources>
+    <!-- Home tile accent for the harmonica. -->
+    <color name="accent_leaf">#A6D98B</color>
+
+    <!-- Harmonica body. -->
+    <color name="instruments_harmonica_plate_light">#EEF1F4</color>
+    <color name="instruments_harmonica_plate_dark">#B9C2CA</color>
+    <color name="instruments_harmonica_comb">#5B6772</color>
+    <color name="instruments_harmonica_hole">#232C35</color>
+    <color name="instruments_harmonica_hole_number">#FFF7E7</color>
+
+    <!-- One colour per scale degree, the rainbow order children know from toy instruments. -->
+    <color name="instruments_solfege_do">#FF8A80</color>
+    <color name="instruments_solfege_re">#FFB870</color>
+    <color name="instruments_solfege_mi">#FFE27A</color>
+    <color name="instruments_solfege_fa">#9EDB8C</color>
+    <color name="instruments_solfege_sol">#86C9F2</color>
+    <color name="instruments_solfege_la">#9DA8F5</color>
+    <color name="instruments_solfege_ti">#CDA2EC</color>
+</resources>

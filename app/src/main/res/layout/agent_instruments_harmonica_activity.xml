@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Harmonica (docs/03_Instruments/design.md). Child positions come from HarmonicaScreenLayout.
+     홈 comes after the harmonica so it is drawn on top and receives its own touches. -->
+<com.littlelaunchpad.app.instruments.agent.harmonica.HarmonicaScreenLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/harmonica_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/cream_background">
+
+    <com.littlelaunchpad.app.instruments.agent.harmonica.HarmonicaView
+        android:id="@+id/harmonica_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <com.littlelaunchpad.app.music.MusicControlButton
+        android:id="@+id/harmonica_home_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
+
+    <!-- Shown only when the sound cannot start. -->
+    <TextView
+        android:id="@+id/harmonica_message"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:gravity="center_vertical|start"
+        android:maxLines="1"
+        android:text="@string/instruments_sound_unavailable"
+        android:textColor="@color/charcoal"
+        android:textStyle="bold"
+        android:visibility="invisible" />
+
+</com.littlelaunchpad.app.instruments.agent.harmonica.HarmonicaScreenLayout>

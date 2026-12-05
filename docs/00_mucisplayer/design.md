@@ -28,7 +28,7 @@ Use a cream background, dark Korean text, and a larger central button. Show the 
 | 재생 / 정지 | One button in a fixed position. Play starts the selected song. While playing, show a square and "정지". Stop goes silent and resets that song to its beginning. |
 | 다음 | Select the next track from its beginning. Wrap to the first track from the last. |
 
-Previous and Next preserve whether music is playing or stopped. At the natural end of a track, continue to the next. After the last track, stop with that track still selected. Keep the screen awake while music is playing and the player has window focus. Keep Home separate from playback controls. When unlocked, Home and Android Back both stop playback and return to the grid.
+Previous and Next preserve whether music is playing or stopped. At the natural end of a track, continue to the next. After the last track, stop with that track still selected. Keep the screen awake while music is playing and the player has window focus. Keep Home separate from playback controls. When unlocked, Home and Android Back both stop playback and return to the grid. While a song plays, the player holds audio focus. When another app or an [instrument](../03_Instruments/design.md) takes the focus for good, playback stops as Stop would. Brief interruptions, such as a notification sound, leave it playing.
 
 ## Control lock
 

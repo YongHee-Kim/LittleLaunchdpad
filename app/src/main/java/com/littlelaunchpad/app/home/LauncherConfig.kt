@@ -5,6 +5,7 @@ import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import com.littlelaunchpad.app.R
+import com.littlelaunchpad.app.instruments.agent.harmonica.HarmonicaActivity
 import com.littlelaunchpad.app.keyboard.KeyboardPlaygroundActivity
 import com.littlelaunchpad.app.music.MusicActivity
 
@@ -55,11 +56,20 @@ object LauncherConfig {
         target = KeyboardPlaygroundActivity::class.java,
     )
 
+    val harmonica = HomeEntry(
+        id = "harmonica",
+        labelRes = R.string.tile_harmonica,
+        iconRes = R.drawable.agent_instruments_ic_harmonica,
+        accentColorRes = R.color.accent_leaf,
+        target = HarmonicaActivity::class.java,
+    )
+
     /** Which activity sits in which cell, per phase. Unlisted cells stay empty. */
     private val layouts: Map<Phase, Map<GridPosition, HomeEntry>> = mapOf(
         Phase.TODDLER to mapOf(
             GridPosition(row = 0, column = 0) to music,
             GridPosition(row = 0, column = 1) to keyboard,
+            GridPosition(row = 0, column = 2) to harmonica,
         ),
     )
 

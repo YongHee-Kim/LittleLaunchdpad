@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Instruments (docs/03_Instruments). Child-facing text. -->
+<resources>
+    <string name="tile_harmonica">하모니카</string>
+    <string name="instruments_harmonica_blow">불기</string>
+    <string name="instruments_harmonica_draw">마시기</string>
+    <string name="instruments_harmonica_description">하모니카. 위 줄은 불기, 아래 줄은 마시기예요.</string>
+    <string name="instruments_sound_unavailable">지금은 소리가 나지 않아요</string>
+    <!-- Scale degrees from the instrument's key, do to ti. -->
+    <string-array name="instruments_solfege">
+        <item>도</item>
+        <item>레</item>
+        <item>미</item>
+        <item>파</item>
+        <item>솔</item>
+        <item>라</item>
+        <item>시</item>
+    </string-array>
+</resources>
