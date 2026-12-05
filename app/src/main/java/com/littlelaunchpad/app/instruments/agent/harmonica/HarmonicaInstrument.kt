@@ -20,8 +20,13 @@ import kotlin.math.pow
  * fixed harmonic series, shaped by a breath-dependent low-pass and a +3 dB presence peak, with
  * band-passed breath noise, a short attack and a 35 ms release. Optional throat vibrato and
  * downward bends. Notes are held until released, up to 14 s.
+ *
+ * A released note fades over 35 ms, as the site's recipe intends. In the browser the fade ramp
+ * starts from the end of the attack instead, so a held note stops almost at once
+ * (docs/03_Instruments/design.md, The release). [releaseLikeSite] reproduces that cut. It exists
+ * so tests can compare everything else with the site's own renders sample for sample.
  */
-internal class HarmonicaInstrument : Instrument {
+internal class HarmonicaInstrument(private val releaseLikeSite: Boolean = false) : Instrument {
     override val maxVoices = 12
 
     private lateinit var noise: FloatArray
@@ -146,7 +151,7 @@ internal class HarmonicaInstrument : Instrument {
             if (at >= noteEnd + RELEASE) return
             noteEnd = min(noteEnd, at)
             for (gain in arrayOf(tone, breathGain)) {
-                gain.cancelAndHoldAtTime(at)
+                if (releaseLikeSite) gain.cancelAndHoldAtTime(at) else gain.holdAtTime(at)
                 gain.exponentialRampToValueAtTime(1e-4f, at + RELEASE)
             }
             stopSources(at + RELEASE + STOP_DELAY)

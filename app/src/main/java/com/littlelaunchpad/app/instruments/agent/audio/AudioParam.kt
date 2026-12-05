@@ -88,6 +88,21 @@ internal class AudioParam(private val context: RenderContext, defaultValue: Floa
         if (hold != null) insert(hold)
     }
 
+    /**
+     * Holds the value at [time], so that a ramp scheduled next starts there and then. This is the
+     * usual Web Audio idiom of `cancelAndHoldAtTime(t)` followed by `setValueAtTime(value, t)`.
+     * Plain [cancelAndHoldAtTime] does nothing once every event lies before [time], and a ramp
+     * scheduled after it starts from that last event instead. Meant for the current time.
+     */
+    fun holdAtTime(time: Double) {
+        val last = events.lastOrNull()
+        when {
+            last != null && (last.time > time || last.type == SET_TARGET) -> cancelAndHoldAtTime(time)
+            last != null && last.type != CANCEL -> setValueAtTime(last.value, time)
+            else -> setValueAtTime(intrinsicValue, time)
+        }
+    }
+
     private fun insert(event: Event) {
         if (events.isEmpty() && (event.type == LINEAR_RAMP || event.type == EXPONENTIAL_RAMP)) {
             // A ramp needs a starting point; it is moved to the current time at the next quantum.

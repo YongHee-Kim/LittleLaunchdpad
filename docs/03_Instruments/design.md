@@ -39,6 +39,7 @@ If the sound cannot start, the harmonica stays on screen and "지금은 소리�
 - Sliding along a row moves from note to note. Keys share their edges for hit-testing, and the two rows meet in the middle of the comb, so a sliding finger never lands in a gap.
 - Lifting the finger releases the note.
 - Touches play at full breath, as on the site.
+- A lifted note fades out over 35 ms, as the site's recipe intends. The site itself cuts it off almost at once; see [The release](#the-release).
 
 A connected keyboard also plays: the number row 1 to 0 blows holes 1 to 10, and Q to P draws them. Held keys do not repeat.
 
@@ -55,7 +56,10 @@ The Kotlin synthesizer is a port of the site's recipe, including the parts of Ch
 
 1. `tools/instruments-reference/render-tonalics.mjs` downloads the site's current scripts, loads them in a local Edge or Chrome, and plays each scenario from `app/src/test/resources/instruments/harmonica/scenarios.json` as live touches. Nothing from the site is stored in Git.
 2. It writes `reference-fingerprints.json` next to the scenarios: a 10 ms RMS envelope and the first ten harmonic levels of each note. Raw renders go to the ignored `tools/instruments-reference/out/` folder.
-3. `HarmonicaFidelityTest` renders the same scenarios in Kotlin. It requires the envelope and harmonic levels to match within 0.1 dB. When raw renders are present, it also requires the difference signal to be at least 50 dB below the reference. It writes its own renders to `app/build/instruments-fidelity/harmonica/` for listening.
+3. `HarmonicaFidelityTest` renders the same scenarios in Kotlin with the site's release. It requires the envelope and harmonic levels to match within 0.1 dB. When raw renders are present, it also requires the difference signal to be at least 50 dB below the reference.
+4. The same test renders the scenarios as the app plays them, with the 35 ms fade. Up to the first release, every sample must equal the site-release render. A held note must then fade: no more than 4 dB down in the first 2 ms, 22 to 40 dB down at 16–20 ms, and more than 45 dB down at 31–35 ms.
+
+Renders go to `app/build/instruments-fidelity/harmonica/` for listening: `<scenario>.wav` with the site's release and `<scenario>_app.wav` as the app plays.
 
 To refresh the references after the site changes:
 
@@ -81,9 +85,19 @@ Rendered against Edge 158 at 48 kHz.
 
 The bend differs most. Chromium computes `setTargetAtTime` four samples at a time with its own step constants; following that scheme took the bend from 45 to 55 dB below the reference. The rest of the difference has not been traced.
 
-### The site's release
+The fade measured on hole 4 blow, relative to the held level:
 
-On the site, a released harmonica note does not fade over 35 ms as the recipe intends. Chromium forgets automation events that are well in the past. When the finger lifts, the fade-out ramp starts from the end of the attack instead of from the current moment, so the level drops to near silence within a few milliseconds. Only a note released within about 4 ms of its attack ending gets the full fade. The port reproduces this, so our harmonica stops as abruptly as the site's.
+| Time after release | App | Site |
+| --- | --- | --- |
+| 0–2 ms | −0.8 dB | −59.5 dB |
+| 16–20 ms | −32.3 dB | −61.8 dB |
+| 31–35 ms | −59.5 dB | −62.5 dB |
+
+### The release
+
+The site's recipe fades a released note to 0.0001 over 35 ms. In the browser this only works while the attack is still running. Web Audio starts a ramp from the previous scheduled point, and `cancelAndHoldAtTime` only creates a new point when something is scheduled after the release. Once the attack has finished, nothing is, so the fade ramp starts from the end of the attack and is almost over by the time the finger lifts. A held note on the site therefore stops within a few milliseconds and can click.
+
+The app plays the fade as intended. On release it schedules the current level at the current moment, then ramps from there. Notes released during the attack sound the same as on the site, because there the browser already holds the level correctly.
 
 ## Not yet checked
 

@@ -68,7 +68,8 @@ A native port only sounds the same if it reproduces these browser behaviours.
   - `exponentialRampToValueAtTime(v1, t1)` follows `v0·(v1/v0)^((t−t0)/(t1−t0))` from the previous event.
   - `setTargetAtTime(target, t0, τ)` follows `target + (v0 − target)·e^(−(t−t0)/τ)`.
   - `cancelAndHoldAtTime` freezes the current value, but only when a later event is pending. With nothing scheduled after it, it does nothing.
-  - Chromium forgets old events. Once the last event is more than 1.5 render quanta (128 frames each) in the past, and it is not a `setTargetAtTime`, the timeline keeps only that last event. A ramp scheduled after that starts from the last event's time and value, not from the current moment. See the harmonica's release below.
+  - A ramp always starts from the previous event's time and value, not from the moment it is scheduled. Code that wants a ramp to start now has to schedule the current value first. See the harmonica's release below.
+  - Chromium forgets old events. Once the last event is more than 1.5 render quanta (128 frames each) in the past, and it is not a `setTargetAtTime`, the timeline keeps only that last event.
   - Chromium computes `setTargetAtTime` four samples at a time with its own step constants, so a sample-exact port must do the same.
   - Every envelope below uses these shapes. Values of 0.0001 stand in for silence because exponential ramps cannot reach 0.
 
@@ -137,7 +138,7 @@ The harmonica voice is the only melodic voice that must stay real time. The note
 | Tone path | Wavetable oscillator → low-pass at `min(0.45·sr, 2400·2.8333^v)` Hz, which is 2.4 to 6.8 kHz, with Q 0.6 in dB → peaking EQ at 1600 Hz, Q 1.1, +3 dB → envelope gain rising exponentially from 0.0001 to `0.14·(0.55 + 0.45v)` over `m`, then held → bend gain 1 → vibrato gain 1. |
 | Breath noise | A 2 s noise buffer, looped from a random start of 0 to 1.5 s → band-pass at `min(0.4·sr, max(1800, 3f))` with Q 0.8 → gain rising exponentially from 0.0001 to `0.03v` in 10 ms, then falling exponentially to `0.006v` at `m + 0.06` s and held. |
 | Throat vibrato | Off by default. A sine LFO at `5.2·(0.93 + 0.14·rnd)` Hz. Its depth on the vibrato gain approaches 0.28 and its depth on oscillator detune approaches 7 cents. Both start at 0.22 s with a 0.08 s time constant. |
-| Release | Both envelopes are meant to fade exponentially to 0.0001 in 35 ms, with sources stopping 20 ms later. In Chromium this fade only happens when the note is released within about 4 ms of its attack ending. Later, the attack's events are forgotten, the fade ramp starts from the end of the attack, and the level falls to about 0.0001 within one quantum: an abrupt cut. The native port reproduces the cut. |
+| Release | `cancelAndHoldAtTime`, then both envelopes ramp exponentially to 0.0001 in 35 ms, and sources stop 20 ms later. This fades properly only during the attack. After the attack, nothing is scheduled after the release, so the hold does nothing, the ramp starts from the end of the attack, and the tone falls to about 0.0001 within one quantum: an abrupt cut. The app holds the current level first, so it always fades over 35 ms ([design.md](design.md#the-release)). |
 | Bend | Downward only, `c ≤ 0`. Detune approaches `−4v + c` with a 14 ms time constant. Low-pass cutoff approaches `base·0.8^(−c/100)`, and the bend gain approaches `0.9^(−c/100)`, both with a 20 ms time constant. |
 
 **Layout.** A 10-hole Richter harmonica in C. Other keys shift every note: G −5, A♭ −4, A −3, B♭ −2, B −1, D♭ +1, D +2, E♭ +3, E +4, F +5 and F♯ +6.

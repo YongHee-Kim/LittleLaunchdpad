@@ -168,6 +168,7 @@ Built. See [design.md](design.md).
 - [x] Optional throat vibrato and downward bends in the synthesizer. Neither is on screen in the starting set.
 - [x] Hole map for blow and draw, key shift, and equal or just tuning.
 - [x] Breath value for touch: 1, as in the site's live play.
+- [x] A real 35 ms fade on release, where the site cuts held notes off. Chosen on 2026-12-06.
 - [ ] Bending by dragging on screen, if it is wanted later.
 
 **Done when**

@@ -32,6 +32,10 @@ import kotlin.math.sin
  * Always: the 10 ms level envelope and the harmonic levels must match the committed fingerprints.
  * When the raw reference renders are present (after running the tool), every sample is compared
  * too. The Kotlin renders are written to app/build/instruments-fidelity/harmonica/ for listening.
+ *
+ * The app fades released notes over 35 ms, where the site cuts them almost at once. The site
+ * comparison therefore uses the site's release, and separate tests check that the app's sound
+ * is identical up to the first release and that its release is the intended fade.
  */
 class HarmonicaFidelityTest {
 
@@ -49,7 +53,7 @@ class HarmonicaFidelityTest {
         for (s in 0 until scenarios.length()) {
             val scenario = scenarios.getJSONObject(s)
             val name = scenario.getString("name")
-            val ours = render(scenario)
+            val ours = render(scenario, HarmonicaInstrument(releaseLikeSite = true))
             writeWav(File(outDir, "$name.wav"), ours)
 
             val reference = references.getJSONObject(name)
@@ -73,22 +77,70 @@ class HarmonicaFidelityTest {
         assertTrue("Harmonica differs from the site:\n$report", failures == 0)
     }
 
+    @Test
+    fun appSoundIsTheSitesUntilTheFirstRelease() {
+        val scenarios = config.getJSONArray("scenarios")
+        for (s in 0 until scenarios.length()) {
+            val scenario = scenarios.getJSONObject(s)
+            val name = scenario.getString("name")
+            val app = render(scenario, HarmonicaInstrument())
+            val site = render(scenario, HarmonicaInstrument(releaseLikeSite = true))
+            writeWav(File(outDir, "${name}_app.wav"), app)
+            val notes = scenario.getJSONArray("notes")
+            val firstRelease = (0 until notes.length()).minOf { eventFrame(notes.getJSONObject(it).getDouble("up")) }
+            for (i in 0 until firstRelease.toInt()) {
+                assertTrue("$name differs from the site at sample $i, before any release", app[i] == site[i])
+            }
+        }
+    }
+
+    @Test
+    fun releasedNoteFadesOver35Ms() {
+        // Hole 4 blow held for a second, without reverb so the voice itself can be measured.
+        val scenario = JSONObject("""{"seconds": 1.7, "notes": [{"midi": 72, "down": 0.48, "up": 1.48}]}""")
+        val release = eventFrame(1.48) + PRE_DELAY_FRAMES
+        fun levels(x: FloatArray): List<Double> {
+            val held = rmsDb(x, release - ms(30), release - ms(10))
+            return listOf(
+                rmsDb(x, release, release + ms(2)) - held,
+                rmsDb(x, release + ms(16), release + ms(20)) - held,
+                rmsDb(x, release + ms(31), release + ms(35)) - held,
+            )
+        }
+        val app = levels(render(scenario, HarmonicaInstrument(), reverbMix = 0.0))
+        val site = levels(render(scenario, HarmonicaInstrument(releaseLikeSite = true), reverbMix = 0.0))
+        val report = String.format(
+            "level after release, 0-2 / 16-20 / 31-35 ms: app %.1f / %.1f / %.1f dB, site %.1f / %.1f / %.1f dB",
+            app[0], app[1], app[2], site[0], site[1], site[2],
+        )
+        println(report)
+        // An exponential fade to 0.0001 over 35 ms falls about 63 dB, so about 1.8 dB per ms.
+        assertTrue(report, app[0] > -4.0)
+        assertTrue(report, app[1] in -40.0..-22.0)
+        assertTrue(report, app[2] < -45.0)
+        // The site's release has already fallen silent in the first 2 ms.
+        assertTrue(report, site[0] < -30.0)
+    }
+
     /** Plays a scenario's touches live, one render quantum at a time. */
-    private fun render(scenario: JSONObject): FloatArray {
+    private fun render(
+        scenario: JSONObject,
+        instrument: HarmonicaInstrument,
+        reverbMix: Double = config.getDouble("reverb"),
+    ): FloatArray {
         val engine = PlayEngine(
             sampleRate,
-            HarmonicaInstrument(),
+            instrument,
             Mulberry32(config.getInt("seed")),
             volume = config.getDouble("volume").toFloat(),
-            reverbMix = config.getDouble("reverb"),
+            reverbMix = reverbMix,
         )
         engine.vibrato = scenario.optBoolean("vibrato", false)
 
         // Events by quantum, in scenario order: note by note; down, then bends, then up.
         val events = sortedMapOf<Long, MutableList<() -> Unit>>()
         fun at(seconds: Double, run: () -> Unit) {
-            val frame = (seconds * sampleRate / QUANTUM).roundHalfUp() * QUANTUM
-            events.getOrPut(frame) { mutableListOf() } += run
+            events.getOrPut(eventFrame(seconds)) { mutableListOf() } += run
         }
         val notes = scenario.getJSONArray("notes")
         for (n in 0 until notes.length()) {
@@ -116,6 +168,17 @@ class HarmonicaFidelityTest {
             frame += QUANTUM
         }
         return out
+    }
+
+    /** The quantum a live event at [seconds] lands on, as in the reference tool. */
+    private fun eventFrame(seconds: Double): Long = (seconds * sampleRate / QUANTUM).roundHalfUp() * QUANTUM
+
+    private fun ms(milliseconds: Int): Long = milliseconds * sampleRate / 1000L
+
+    private fun rmsDb(x: FloatArray, from: Long, to: Long): Double {
+        var sum = 0.0
+        for (i in from.toInt() until to.toInt()) sum += x[i].toDouble() * x[i]
+        return 10 * log10(sum / (to - from) + 1e-30)
     }
 
     /** The same measurements the reference tool stores; see render-tonalics.mjs. */
@@ -226,5 +289,8 @@ class HarmonicaFidelityTest {
         const val ENVELOPE_TOLERANCE_DB = 0.1
         const val HARMONIC_TOLERANCE_DB = 0.1
         const val ERROR_TO_SIGNAL_LIMIT_DB = -50.0
+
+        /** The compressor's 6 ms look-ahead delays the output at 48 kHz. */
+        const val PRE_DELAY_FRAMES = 288L
     }
 }
