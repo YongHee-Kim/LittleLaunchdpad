@@ -32,6 +32,7 @@ class MusicActivity : ComponentActivity(), MusicPlaybackController.Listener {
 
     private lateinit var homeButton: MusicControlButton
     private lateinit var lockButton: MusicLockButton
+    private lateinit var trackCountView: TextView
     private lateinit var titleView: TextView
     private lateinit var artistView: TextView
     private lateinit var previousButton: MusicControlButton
@@ -84,6 +85,11 @@ class MusicActivity : ComponentActivity(), MusicPlaybackController.Listener {
         outState.putBoolean(STATE_AWAITING_FOLDER, awaitingFolder)
     }
 
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        updateKeepScreenOn(controller.state.isPlaying, hasFocus)
+    }
+
     override fun onDestroy() {
         controller.detach(this, finishing = isFinishing)
         super.onDestroy()
@@ -115,6 +121,7 @@ class MusicActivity : ComponentActivity(), MusicPlaybackController.Listener {
                 render(controller.state)
             }
         }
+        trackCountView = findViewById(R.id.music_track_count)
         titleView = findViewById(R.id.music_title)
         artistView = findViewById(R.id.music_artist)
     }
@@ -164,10 +171,15 @@ class MusicActivity : ComponentActivity(), MusicPlaybackController.Listener {
     // Controller callbacks
 
     override fun onMusicStateChanged(state: State) {
+        updateKeepScreenOn(state.isPlaying, hasWindowFocus())
         if (state.status == Status.ACCESS_LOST && !awaitingFolder) {
             launchFolderPicker(state.folder)
         }
         render(state)
+    }
+
+    private fun updateKeepScreenOn(isPlaying: Boolean, hasFocus: Boolean) {
+        window.decorView.keepScreenOn = isPlaying && hasFocus
     }
 
     override fun onMusicTrackFailed() {
@@ -188,6 +200,8 @@ class MusicActivity : ComponentActivity(), MusicPlaybackController.Listener {
         val artist = track?.let { it.artist ?: getString(R.string.music_unknown_artist) }.orEmpty()
         showText(titleView, title)
         showText(artistView, artist)
+        val trackNumber = if (track == null) 0 else state.index + 1
+        trackCountView.text = getString(R.string.music_track_count, trackNumber, state.tracks.size)
 
         if (state.isPlaying) {
             playButton.setContent(R.drawable.music_ic_stop, STOP_ICON, getString(R.string.music_stop))
