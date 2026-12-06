@@ -1,4 +1,3 @@
-import com.android.build.api.variant.FilterConfiguration.FilterType.ABI
 import java.util.Properties
 
 plugins {
@@ -19,6 +18,7 @@ android {
         targetSdk = 37
         versionCode = (providers.gradleProperty("apkVersionCode").orNull ?: apkVersion.getProperty("apkVersionCode")).toInt()
         versionName = providers.gradleProperty("apkVersionName").orNull ?: apkVersion.getProperty("apkVersionName")
+        ndk.abiFilters += "arm64-v8a"
     }
 
     buildTypes {
@@ -31,32 +31,14 @@ android {
         }
     }
 
-    splits {
-        abi {
-            isEnable = true
-            reset()
-            include("arm64-v8a", "armeabi-v7a")
-        }
-    }
-
     packaging {
-        // Compress LibVLC in the APK. Android extracts the matching libraries on install.
+        // Compress LibVLC in the APK. Android extracts the libraries on install.
         jniLibs.useLegacyPackaging = true
-        jniLibs.excludes += setOf("lib/x86/**", "lib/x86_64/**")
     }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
-    }
-}
-
-androidComponents {
-    onVariants(selector().withBuildType("debug")) { variant ->
-        val arm64 = variant.outputs.find { output ->
-            output.filters.any { it.filterType == ABI && it.identifier == "arm64-v8a" }
-        }
-        arm64?.outputFileName?.set("app-debug.apk")
     }
 }
 

@@ -37,7 +37,6 @@ if errorlevel 1 goto done
 >> ".gradle\debug-apk.lock\version" echo apkVersionCode=%apkVersionCode%
 move /y ".gradle\debug-apk.lock\version" apk-version.properties >nul || goto done
 echo Built %apkVersionName% for 64-bit ARM: app\build\outputs\apk\debug\app-debug.apk
-echo The 32-bit ARM build is app\build\outputs\apk\debug\app-armeabi-v7a-debug.apk.
 set "result=0"
 :done
 rmdir ".gradle\debug-apk.lock"
