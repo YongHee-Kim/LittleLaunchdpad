@@ -1,3 +1,4 @@
+import com.android.build.api.variant.VariantOutputConfiguration.OutputType
 import java.util.Properties
 
 plugins {
@@ -30,9 +31,31 @@ android {
         }
     }
 
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("arm64-v8a", "armeabi-v7a", "x86_64", "x86")
+            isUniversalApk = true
+        }
+    }
+
+    packaging {
+        // Compress LibVLC in the APK. Android extracts the matching libraries on install.
+        jniLibs.useLegacyPackaging = true
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+androidComponents {
+    onVariants(selector().withBuildType("debug")) { variant ->
+        // Keep the existing filename for the universal debug APK.
+        variant.outputs.find { it.outputType == OutputType.UNIVERSAL }
+            ?.outputFileName?.set("app-debug.apk")
     }
 }
 

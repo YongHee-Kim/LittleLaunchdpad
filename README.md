@@ -26,6 +26,8 @@ A Korean-language Android launcher that grows with one child from 18 months to a
 
 After implementing or updating a feature, run [build-debug.bat](build-debug.bat) from the repository root. Use `.\build-debug.bat minor` for a new feature, `.\build-debug.bat` for an update or rebuild, and `.\build-debug.bat major` only for an explicitly requested major release. The script builds the APK and records the successful version in [apk-version.properties](apk-version.properties) without using AI tokens.
 
+The debug APKs are in `app/build/outputs/apk/debug/`. Use `app-arm64-v8a-debug.apk` for a 64-bit ARM phone or tablet, or `app-x86_64-debug.apk` for the x86_64 Android emulator. The build also produces `armeabi-v7a` and `x86` APKs for 32-bit devices. If you do not know the device's ABI, use the universal `app-debug.apk`. Each smaller APK contains the same app and only the LibVLC libraries for its ABI.
+
 After each successful debug APK build, stage the changes included in that build and the updated `apk-version.properties` file. Commit them together in Git with a message that describes the change.
 
 Use semantic versioning (`MAJOR.MINOR.PATCH`). Every new APK build must have a higher version than the previous build.

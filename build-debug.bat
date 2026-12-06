@@ -37,6 +37,7 @@ if errorlevel 1 goto done
 >> ".gradle\debug-apk.lock\version" echo apkVersionCode=%apkVersionCode%
 move /y ".gradle\debug-apk.lock\version" apk-version.properties >nul || goto done
 echo Built %apkVersionName%: app\build\outputs\apk\debug\app-debug.apk
+echo Smaller device-specific APKs are in the same folder, including app-arm64-v8a-debug.apk.
 set "result=0"
 :done
 rmdir ".gradle\debug-apk.lock"
