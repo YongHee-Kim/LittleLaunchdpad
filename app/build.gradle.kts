@@ -1,4 +1,4 @@
-import com.android.build.api.variant.VariantOutputConfiguration.OutputType
+import com.android.build.api.variant.FilterConfiguration.FilterType.ABI
 import java.util.Properties
 
 plugins {
@@ -35,14 +35,14 @@ android {
         abi {
             isEnable = true
             reset()
-            include("arm64-v8a", "armeabi-v7a", "x86_64", "x86")
-            isUniversalApk = true
+            include("arm64-v8a", "armeabi-v7a")
         }
     }
 
     packaging {
         // Compress LibVLC in the APK. Android extracts the matching libraries on install.
         jniLibs.useLegacyPackaging = true
+        jniLibs.excludes += setOf("lib/x86/**", "lib/x86_64/**")
     }
 
     compileOptions {
@@ -53,9 +53,10 @@ android {
 
 androidComponents {
     onVariants(selector().withBuildType("debug")) { variant ->
-        // Keep the existing filename for the universal debug APK.
-        variant.outputs.find { it.outputType == OutputType.UNIVERSAL }
-            ?.outputFileName?.set("app-debug.apk")
+        val arm64 = variant.outputs.find { output ->
+            output.filters.any { it.filterType == ABI && it.identifier == "arm64-v8a" }
+        }
+        arm64?.outputFileName?.set("app-debug.apk")
     }
 }
 
