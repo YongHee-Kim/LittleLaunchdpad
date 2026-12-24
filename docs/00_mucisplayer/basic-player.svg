@@ -3,10 +3,10 @@
   <desc id="desc">반달, 윤극영. 이전 곡, 재생, 다음 곡, 반복 버튼과 오른쪽 위에 3초간 눌러 잠그는 버튼이 있는 화면.</desc>
   <rect width="400" height="560" rx="28" fill="#fff7e7"/>
   <g fill="#293542" font-family="'Malgun Gothic','Noto Sans KR',sans-serif" text-anchor="middle" font-weight="bold">
-    <rect x="20" y="20" width="85" height="48" rx="16" fill="#f1e5ce"/>
+    <rect x="20" y="24" width="85" height="44" rx="16" fill="#aba79d"/><rect x="20" y="20" width="85" height="44" rx="16" fill="#f1e5ce"/>
     <path d="M33 42l11-10 11 10v13h-8v-8h-6v8h-8z"/>
     <text x="76" y="52" font-size="21">홈</text>
-    <rect x="250" y="20" width="130" height="58" rx="16" fill="#f1e5ce"/>
+    <rect x="250" y="24" width="130" height="54" rx="16" fill="#aba79d"/><rect x="250" y="20" width="130" height="54" rx="16" fill="#f1e5ce"/>
     <path d="M265 42v-6a7 7 0 0 1 14 0" fill="none" stroke="#293542" stroke-width="4"/>
     <rect x="260" y="42" width="21" height="17" rx="4"/>
     <text x="326" y="44" font-size="20">잠금</text>
@@ -15,14 +15,14 @@
     <path d="M149 182q50 38 99-9l-8 47q-44 35-83 0z" fill="#de763d"/>
     <path d="M196 177v-54l41 34z" fill="#467790"/>
     <path d="M187 175v-39l-26 33z" fill="#fffaf0"/>
-    <rect x="296" y="138" width="84" height="84" rx="24" fill="#f1e5ce"/>
+    <rect x="296" y="144" width="84" height="78" rx="24" fill="#aba79d"/><rect x="296" y="138" width="84" height="78" rx="24" fill="#f1e5ce"/>
     <path transform="translate(318 148) scale(1.6667)" d="M7 7h10v3l4-4-4-4v3H5v6h2zM17 17H7v-3l-4 4 4 4v-3h12v-6h-2z"/>
     <text x="338" y="208" font-size="20">반복</text>
     <text x="200" y="318" font-size="44">반달</text>
     <text x="200" y="356" font-size="24">윤극영</text>
-    <rect x="20" y="411" width="98" height="114" rx="27" fill="#badaed"/>
-    <rect x="128" y="391" width="144" height="144" rx="40" fill="#ffac64"/>
-    <rect x="282" y="411" width="98" height="114" rx="27" fill="#badaed"/>
+    <rect x="20" y="419" width="98" height="106" rx="27" fill="#87a0b1"/><rect x="20" y="411" width="98" height="106" rx="27" fill="#badaed"/>
+    <rect x="128" y="400" width="144" height="135" rx="40" fill="#b48258"/><rect x="128" y="391" width="144" height="135" rx="40" fill="#ffac64"/>
+    <rect x="282" y="419" width="98" height="106" rx="27" fill="#87a0b1"/><rect x="282" y="411" width="98" height="106" rx="27" fill="#badaed"/>
     <path d="M51 434h6v32h-6zm9 16 24-16v32z M183 417v53l42-26z M348 434h-6v32h6zm-9 16-24-16v32z"/>
     <text x="69" y="501" font-size="24">이전</text>
     <text x="200" y="509" font-size="30">재생</text>

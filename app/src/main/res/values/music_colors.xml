@@ -4,11 +4,11 @@
     <color name="music_ink">#293542</color>
     <color name="music_secondary_ink">#64717F</color>
     <color name="music_chip">#F1E5CE</color>
-    <color name="music_chip_pressed">#DCCBAA</color>
+    <color name="music_chip_pressed">#D3BC8C</color>
     <color name="music_side">#BADAED</color>
-    <color name="music_side_pressed">#8FBEDA</color>
+    <color name="music_side_pressed">#7DB1D0</color>
     <color name="music_play">#FFAC64</color>
-    <color name="music_play_pressed">#F08A38</color>
+    <color name="music_play_pressed">#EE7F28</color>
     <color name="music_ring">#DE763D</color>
     <color name="music_ring_track">#33293542</color>
 </resources>

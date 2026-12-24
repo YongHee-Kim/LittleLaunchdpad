@@ -31,6 +31,21 @@ Use a cream background, dark Korean text, and a larger central button. Show the 
 
 Previous and Next preserve whether music is playing or stopped. At the natural end of a track, continue to the next. After the last track, stop with that track still selected. Keep the screen awake while music is playing and the player has window focus. Keep Home separate from playback controls. When unlocked, Home and Android Back both stop playback and return to the grid, unless Back is blocked in the [global settings](../00_global/settings.md). While a song plays, the player holds audio focus. When another app or an [instrument](../03_Instruments/design.md) takes the focus for good, playback stops as Stop would. Brief interruptions, such as a notification sound, leave it playing.
 
+## Button feedback
+
+Every button has a raised face on a darker edge. The same button serves 홈 in the other activities, so it responds the same way there.
+
+| State | Look |
+| --- | --- |
+| Normal | The face stands on its edge. |
+| Hover (mouse or stylus) | Brighter face with a soft outline. |
+| Press | The face sinks onto its edge, shrinks slightly and darkens, with a strong dark outline and a light vibration. A quick tap shows this for at least 120 ms. |
+| On (반복) | Orange and partly sunk, with an outline, until repeat ends. |
+| Keyboard focus | Full dark outline. |
+| Disabled | Dimmed, with no response. |
+
+The padlock follows the same rules while visible. While locked, its hidden spot gives no feedback until the unlock hold completes.
+
 ## Control lock
 
 Show an open padlock with "잠금" and the hint "3초간 누르기" in the top-right corner when unlocked. Hold it for three seconds to lock and hide the button. Show progress around the icon during the hold. To unlock, hold the same top-right spot for five seconds. Releasing early or sliding off cancels the gesture. A completed hold toggles once and requires a release before another hold can begin.

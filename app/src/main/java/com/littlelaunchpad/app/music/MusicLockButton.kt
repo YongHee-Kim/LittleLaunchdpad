@@ -15,6 +15,7 @@ import android.view.View
 import android.widget.Button
 import androidx.appcompat.content.res.AppCompatResources
 import com.littlelaunchpad.app.R
+import com.littlelaunchpad.app.music.agent.ButtonFace
 import kotlin.math.roundToInt
 
 /**
@@ -45,7 +46,8 @@ class MusicLockButton @JvmOverloads constructor(
     private val lockHint = context.getString(R.string.music_lock_hint)
     private val unlockHint = context.getString(R.string.music_unlock_hint)
 
-    private val backgroundPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    /** Nullable because View may report state changes before this class is initialized. */
+    private val face: ButtonFace? = ButtonFace(this)
     private val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         typeface = Typeface.DEFAULT_BOLD
         textAlign = Paint.Align.CENTER
@@ -76,6 +78,7 @@ class MusicLockButton @JvmOverloads constructor(
     init {
         isClickable = true
         isFocusable = true
+        defaultFocusHighlightEnabled = false // ButtonFace draws its own outline.
         updateDescription()
     }
 
@@ -124,6 +127,11 @@ class MusicLockButton @JvmOverloads constructor(
         super.onDetachedFromWindow()
     }
 
+    override fun drawableStateChanged() {
+        super.drawableStateChanged()
+        face?.sync()
+    }
+
     private fun isInside(x: Float, y: Float): Boolean =
         x >= 0f && y >= 0f && x <= width && y <= height
 
@@ -131,6 +139,7 @@ class MusicLockButton @JvmOverloads constructor(
         holding = true
         holdStartedAt = SystemClock.uptimeMillis()
         isPressed = true
+        if (!isLocked) face?.tick() // Locked, the spot stays hidden and silent.
         removeCallbacks(finishHold)
         postDelayed(finishHold, if (isLocked) UNLOCK_HOLD_MILLIS else LOCK_HOLD_MILLIS)
         if (!isLocked) postOnAnimation(animateHold)
@@ -166,10 +175,10 @@ class MusicLockButton @JvmOverloads constructor(
         if (isLocked) return
         val s = width / REF_WIDTH
 
-        rect.set(0f, 0f, width.toFloat(), height.toFloat())
-        backgroundPaint.color = if (isPressed) pressedColor else color
-        canvas.drawRoundRect(rect, CORNER * s, CORNER * s, backgroundPaint)
+        face?.draw(canvas, color, pressedColor, CORNER, DEPTH, s) { drawContent(canvas, s) }
+    }
 
+    private fun drawContent(canvas: Canvas, s: Float) {
         openIcon?.let {
             it.setBounds(
                 (ICON_LEFT * s).roundToInt(),
@@ -215,11 +224,12 @@ class MusicLockButton @JvmOverloads constructor(
         /** Reference design box; see [MusicPlayerLayout]. */
         const val REF_WIDTH = 144f
         private const val CORNER = 16f
+        private const val DEPTH = 4f
         private const val ICON_LEFT = 12f
         private const val ICON_TOP = 14f
         private const val ICON_WIDTH = 26f
         private const val ICON_HEIGHT = 32f
-        private const val RING_RADIUS = 23f
+        private const val RING_RADIUS = 20f
         private const val RING_STROKE = 4f
         private const val TEXT_LEFT = 50f
         private const val TEXT_RIGHT_MARGIN = 6f

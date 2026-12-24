@@ -13,12 +13,13 @@ import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
 import androidx.appcompat.content.res.AppCompatResources
 import com.littlelaunchpad.app.R
+import com.littlelaunchpad.app.music.agent.ButtonFace
 import kotlin.math.roundToInt
 
 /**
  * A rounded player button with a picture above or beside one bold Korean label. It draws
  * itself from a reference design box and scales with its size, so the whole player can scale
- * uniformly on any screen.
+ * uniformly on any screen. [ButtonFace] shows hover, press, focus and selection.
  */
 class MusicControlButton @JvmOverloads constructor(
     context: Context,
@@ -43,19 +44,20 @@ class MusicControlButton @JvmOverloads constructor(
     private val iconRect = RectF()
     private var label = ""
 
-    private val backgroundPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    /** Nullable because View may report state changes before this class is initialized. */
+    private val face: ButtonFace? = ButtonFace(this)
     private val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         typeface = Typeface.DEFAULT_BOLD
         textAlign = Paint.Align.CENTER
         color = context.getColor(R.color.music_ink)
     }
-    private val bounds = RectF()
     private var color = 0
     private var pressedColor = 0
 
     init {
         isClickable = true
         isFocusable = true
+        defaultFocusHighlightEnabled = false // ButtonFace draws its own outline.
     }
 
     fun setStyle(style: Style) {
@@ -86,17 +88,25 @@ class MusicControlButton @JvmOverloads constructor(
 
     override fun drawableStateChanged() {
         super.drawableStateChanged()
-        invalidate()
+        face?.sync()
+    }
+
+    override fun setPressed(pressed: Boolean) {
+        if (pressed && !isPressed) face?.tick()
+        super.setPressed(pressed)
     }
 
     override fun onDraw(canvas: Canvas) {
         val style = style ?: return
         val s = width / style.refWidth
 
-        bounds.set(0f, 0f, width.toFloat(), height.toFloat())
-        backgroundPaint.color = if (isPressed) pressedColor else color
-        canvas.drawRoundRect(bounds, style.cornerRadius * s, style.cornerRadius * s, backgroundPaint)
+        val depth = (style.refHeight * DEPTH_RATIO).coerceIn(MIN_DEPTH, MAX_DEPTH)
+        face?.draw(canvas, color, pressedColor, style.cornerRadius, depth, s) {
+            drawContent(canvas, style, s)
+        }
+    }
 
+    private fun drawContent(canvas: Canvas, style: Style, s: Float) {
         icon?.let {
             it.setBounds(
                 (iconRect.left * s).roundToInt(),
@@ -119,5 +129,10 @@ class MusicControlButton @JvmOverloads constructor(
     companion object {
         const val DISABLED_ALPHA = 0.35f
         private const val LABEL_MARGIN = 6f
+
+        /** Height of the edge under the face, in reference units. */
+        private const val DEPTH_RATIO = 0.07f
+        private const val MIN_DEPTH = 4f
+        private const val MAX_DEPTH = 9f
     }
 }
