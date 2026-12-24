@@ -14,6 +14,7 @@ import com.littlelaunchpad.app.instruments.agent.audio.InstrumentAudioOutput
 import com.littlelaunchpad.app.instruments.agent.audio.Mulberry32
 import com.littlelaunchpad.app.instruments.agent.audio.PlayEngine
 import com.littlelaunchpad.app.music.MusicControlButton
+import com.littlelaunchpad.app.settings.agent.BackBlocker
 import com.littlelaunchpad.app.ui.applySafeAreaPadding
 import com.littlelaunchpad.app.ui.enableChildEdgeToEdge
 
@@ -40,6 +41,7 @@ class HarmonicaActivity : ComponentActivity() {
         setContentView(R.layout.agent_instruments_harmonica_activity)
         volumeControlStream = AudioManager.STREAM_MUSIC
         applySafeAreaPadding(findViewById(R.id.harmonica_root))
+        BackBlocker.install(this)
 
         findViewById<MusicControlButton>(R.id.harmonica_home_button).apply {
             setStyle(HOME_STYLE)

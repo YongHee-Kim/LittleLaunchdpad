@@ -66,6 +66,16 @@ class MenuFragment : PreferenceFragment() {
                     true
                 }
             })
+            preferenceScreen.addPreference(android.preference.SwitchPreference(context).apply {
+                setTitle(R.string.settings_block_back)
+                setSummary(R.string.settings_block_back_summary)
+                isPersistent = false
+                isChecked = BackBlocker.isEnabled(context)
+                setOnPreferenceChangeListener { _, value ->
+                    BackBlocker.setEnabled(context, value as Boolean)
+                    true
+                }
+            })
             return
         }
         if (context.intent.hasExtra(SettingsActivity.PAGE)) {

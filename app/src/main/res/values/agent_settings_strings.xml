@@ -10,4 +10,6 @@
     <string name="settings_folder_error">폴더를 열 수 없어요. 다시 선택해 주세요.</string>
     <string name="settings_reverse_portrait">역방향 세로 모드</string>
     <string name="settings_reverse_portrait_summary">앱 화면을 세로 방향으로 180도 회전합니다.</string>
+    <string name="settings_block_back">뒤로 가기 막기</string>
+    <string name="settings_block_back_summary">아이 화면에서 가장자리 밀기와 뒤로 버튼이 작동하지 않습니다. 홈 버튼으로 나갈 수 있어요.</string>
 </resources>

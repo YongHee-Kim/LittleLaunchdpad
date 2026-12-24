@@ -1,5 +1,6 @@
 package com.littlelaunchpad.app.music
 
+import com.littlelaunchpad.app.settings.agent.BackBlocker
 import com.littlelaunchpad.app.settings.agent.ScreenOrientation
 import android.content.ActivityNotFoundException
 import android.graphics.RectF
@@ -35,6 +36,7 @@ class MusicActivity : ComponentActivity(), MusicPlaybackController.Listener {
     private lateinit var trackCountView: TextView
     private lateinit var titleView: TextView
     private lateinit var artistView: TextView
+    private lateinit var repeatButton: MusicControlButton
     private lateinit var previousButton: MusicControlButton
     private lateinit var playButton: MusicControlButton
     private lateinit var nextButton: MusicControlButton
@@ -68,6 +70,7 @@ class MusicActivity : ComponentActivity(), MusicPlaybackController.Listener {
         applySafeAreaPadding(findViewById(R.id.music_root))
         bindViews()
         onBackPressedDispatcher.addCallback(this, backCallback)
+        BackBlocker.install(this)
 
         locked = savedInstanceState?.getBoolean(STATE_LOCKED) ?: false
         awaitingFolder = savedInstanceState?.getBoolean(STATE_AWAITING_FOLDER) ?: false
@@ -100,6 +103,9 @@ class MusicActivity : ComponentActivity(), MusicPlaybackController.Listener {
             setStyle(HOME_STYLE)
             setContent(R.drawable.ic_home, HOME_ICON, getString(R.string.music_home))
             setOnClickListener { if (!locked) leavePlayer() }
+        }
+        repeatButton = findViewById<MusicControlButton>(R.id.music_repeat_button).apply {
+            setOnClickListener { if (!locked) controller.toggleRepeat() }
         }
         previousButton = findViewById<MusicControlButton>(R.id.music_previous_button).apply {
             setStyle(SIDE_STYLE)
@@ -209,8 +215,18 @@ class MusicActivity : ComponentActivity(), MusicPlaybackController.Listener {
             playButton.setContent(R.drawable.music_ic_play, PLAY_ICON, getString(R.string.music_play))
         }
 
+        val repeatLabel = if (state.isRepeating) {
+            getString(R.string.music_repeat_on, state.repeatPlaysLeft)
+        } else {
+            getString(R.string.music_repeat)
+        }
+        repeatButton.setStyle(if (state.isRepeating) REPEAT_ON_STYLE else REPEAT_STYLE)
+        repeatButton.setContent(R.drawable.music_ic_repeat, REPEAT_ICON, repeatLabel)
+        repeatButton.isSelected = state.isRepeating
+
         val unlocked = !locked
         homeButton.isEnabled = unlocked
+        repeatButton.isEnabled = unlocked && state.canPlay
         previousButton.isEnabled = unlocked && state.hasPrevious
         playButton.isEnabled = unlocked && state.canPlay
         nextButton.isEnabled = unlocked && state.hasNext
@@ -240,6 +256,8 @@ class MusicActivity : ComponentActivity(), MusicPlaybackController.Listener {
             labelSize = 21f, labelCenterX = 63f, labelBaseline = 32f,
             colorRes = R.color.music_chip, pressedColorRes = R.color.music_chip_pressed,
         )
+        val REPEAT_STYLE = repeatStyle(R.color.music_chip, R.color.music_chip_pressed)
+        val REPEAT_ON_STYLE = repeatStyle(R.color.music_play, R.color.music_play_pressed)
         val SIDE_STYLE = MusicControlButton.Style(
             refWidth = 98f, refHeight = 114f, cornerRadius = 27f,
             labelSize = 24f, labelCenterX = 49f, labelBaseline = 92f,
@@ -251,9 +269,16 @@ class MusicActivity : ComponentActivity(), MusicPlaybackController.Listener {
             colorRes = R.color.music_play, pressedColorRes = R.color.music_play_pressed,
         )
         val HOME_ICON = RectF(8f, 7f, 42f, 41f)
+        val REPEAT_ICON = RectF(22f, 10f, 62f, 50f)
         val PREVIOUS_ICON = RectF(31f, 23f, 65f, 55f)
         val NEXT_ICON = RectF(33f, 23f, 67f, 55f)
         val PLAY_ICON = RectF(49.5f, 24f, 102.5f, 77f)
         val STOP_ICON = RectF(45.5f, 24f, 98.5f, 77f)
+
+        fun repeatStyle(colorRes: Int, pressedColorRes: Int) = MusicControlButton.Style(
+            refWidth = 84f, refHeight = 84f, cornerRadius = 24f,
+            labelSize = 20f, labelCenterX = 42f, labelBaseline = 70f,
+            colorRes = colorRes, pressedColorRes = pressedColorRes,
+        )
     }
 }

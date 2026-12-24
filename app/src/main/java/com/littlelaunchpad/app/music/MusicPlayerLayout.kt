@@ -33,6 +33,7 @@ class MusicPlayerLayout @JvmOverloads constructor(
         R.id.music_lock_button to Slot(Anchor.TOP_END, RectF(236f, 20f, 380f, 80f)),
         R.id.music_track_count to Slot(Anchor.TOP_END, RectF(236f, 84f, 380f, 104f), textSize = 15f),
         R.id.music_art to Slot(Anchor.MIDDLE, RectF(120f, 100f, 280f, 260f)),
+        R.id.music_repeat_button to Slot(Anchor.MIDDLE, RectF(296f, 138f, 380f, 222f)),
         R.id.music_title to Slot(Anchor.MIDDLE, RectF(20f, 280f, 380f, 344f), textSize = 44f),
         R.id.music_artist to Slot(Anchor.MIDDLE, RectF(20f, 348f, 380f, 386f), textSize = 18f),
         R.id.music_previous_button to Slot(Anchor.BOTTOM, RectF(20f, 411f, 118f, 525f)),

@@ -51,11 +51,18 @@ object MusicPlaybackController {
         val tracks: List<MusicTrack> = emptyList(),
         val index: Int = 0,
         val isPlaying: Boolean = false,
+        /** Plays of the current song left, counting the one under way; 0 when repeat is off. */
+        val repeatPlaysLeft: Int = 0,
     ) {
+        val isRepeating: Boolean get() = repeatPlaysLeft > 0
         val currentTrack: MusicTrack? get() = if (status == Status.READY) tracks.getOrNull(index) else null
         val canPlay: Boolean get() = currentTrack != null
         val hasPrevious: Boolean get() = canPlay
         val hasNext: Boolean get() = canPlay
+
+        /** This state with song [newIndex] selected. Repeat belongs to one song, so a change ends it. */
+        fun at(newIndex: Int): State =
+            copy(index = newIndex, repeatPlaysLeft = if (newIndex == index) repeatPlaysLeft else 0)
     }
 
     interface Listener {
@@ -64,6 +71,8 @@ object MusicPlaybackController {
         /** A song could not be played and was skipped. */
         fun onMusicTrackFailed() {}
     }
+
+    private const val REPEAT_PLAYS = 5
 
     private val mainHandler = Handler(Looper.getMainLooper())
 
@@ -173,12 +182,21 @@ object MusicPlaybackController {
         if (state.hasNext) select((state.index + 1) % state.tracks.size)
     }
 
+    /**
+     * Turns repeat on or off for the current song. On plays it [REPEAT_PLAYS] times in all,
+     * counting the play under way, then turns itself off. A play cut short by Stop does not count.
+     */
+    fun toggleRepeat() {
+        if (!state.canPlay) return
+        setState(state.copy(repeatPlaysLeft = if (state.isRepeating) 0 else REPEAT_PLAYS))
+    }
+
     /** Position in the current song, in milliseconds. */
     val positionMs: Long
         get() = if (state.isPlaying) player?.time?.coerceAtLeast(0L) ?: 0L else 0L
 
     private fun select(index: Int) {
-        if (state.isPlaying) startFrom(index) else setState(state.copy(index = index))
+        if (state.isPlaying) startFrom(index) else setState(state.at(index))
     }
 
     /**
@@ -192,7 +210,7 @@ object MusicPlaybackController {
         while (i < tracks.size) {
             if (startTrack(tracks[i])) {
                 holdAudioFocus()
-                setState(state.copy(index = i, isPlaying = true))
+                setState(state.at(i).copy(isPlaying = true))
                 if (failed) notifyTrackFailed()
                 return
             }
@@ -206,7 +224,7 @@ object MusicPlaybackController {
     private fun stopAtQueueEnd() {
         stopPlayer()
         releaseAudioFocus()
-        setState(state.copy(index = 0, isPlaying = false))
+        setState(state.copy(index = 0, isPlaying = false, repeatPlaysLeft = 0))
     }
 
     private fun startTrack(track: MusicTrack): Boolean {
@@ -246,6 +264,14 @@ object MusicPlaybackController {
 
     private fun onTrackEnded(token: Int) {
         if (token != playToken || !state.isPlaying) return
+        if (state.isRepeating) {
+            val left = state.repeatPlaysLeft - 1
+            setState(state.copy(repeatPlaysLeft = left))
+            if (left > 0) {
+                startFrom(state.index)
+                return
+            }
+        }
         if (state.index < state.tracks.lastIndex) startFrom(state.index + 1) else stop()
     }
 

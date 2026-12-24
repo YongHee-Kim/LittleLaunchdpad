@@ -1,5 +1,6 @@
 package com.littlelaunchpad.app.home
 
+import com.littlelaunchpad.app.settings.agent.BackBlocker
 import com.littlelaunchpad.app.settings.agent.ScreenOrientation
 import android.content.Intent
 import android.graphics.Paint
@@ -42,6 +43,7 @@ class HomeActivity : ComponentActivity() {
 
         val grid = findViewById<GridLayout>(R.id.home_grid)
         applySafeAreaPadding(grid)
+        BackBlocker.install(this)
         populate(grid, LauncherConfig.tilesFor(LauncherConfig.currentPhase))
     }
 

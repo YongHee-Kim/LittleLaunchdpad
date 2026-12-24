@@ -1,5 +1,6 @@
 package com.littlelaunchpad.app.keyboard
 
+import com.littlelaunchpad.app.settings.agent.BackBlocker
 import com.littlelaunchpad.app.settings.agent.ScreenOrientation
 import android.graphics.RectF
 import android.graphics.drawable.BitmapDrawable
@@ -52,6 +53,7 @@ class KeyboardPlaygroundActivity : ComponentActivity() {
         setContentView(R.layout.keyboard_activity)
         volumeControlStream = AudioManager.STREAM_MUSIC
         applySafeAreaPadding(findViewById(R.id.keyboard_root))
+        BackBlocker.install(this)
 
         animals = AnimalCatalog.load(assets)
         monitor = KeyboardConnectionMonitor(this, ::onKeyboardsChanged)

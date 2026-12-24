@@ -6,6 +6,9 @@
     <string name="music_play">재생</string>
     <string name="music_stop">정지</string>
     <string name="music_next">다음</string>
+    <string name="music_repeat">반복</string>
+    <!-- Repeat is on: plays left, counting the one under way. -->
+    <string name="music_repeat_on">반복 %1$d</string>
     <string name="music_lock">잠금</string>
     <string name="music_unlock">잠금 해제</string>
     <string name="music_lock_hint">3초간 누르기</string>
